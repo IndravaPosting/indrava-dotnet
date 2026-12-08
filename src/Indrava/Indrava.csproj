@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+
+    <PackageId>Indrava</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Indrava</Authors>
+    <Company>Indrava</Company>
+    <Description>.NET client for the Indrava social media scheduler API</Description>
+    <PackageTags>indrava;social-media;scheduler;api;sdk</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://indrava.forumulate.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/IndravaPosting/indrava-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Indrava.Tests" />
+  </ItemGroup>
+
+</Project>

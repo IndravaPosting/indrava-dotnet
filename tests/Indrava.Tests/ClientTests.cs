@@ -1,0 +1,158 @@
+using System.Net;
+using System.Reflection;
+using System.Text;
+using System.Text.Json.Nodes;
+using Indrava;
+using Xunit;
+
+namespace Indrava.Tests;
+
+public sealed class FakeHandler : HttpMessageHandler
+{
+    public sealed record Seen(HttpMethod Method, string Uri, string? Auth, string? ContentType, string? Idempotency, string Body);
+
+    public List<Seen> Requests { get; } = new();
+    public Queue<(int Status, string Body, string? RetryAfter)> Answers { get; } = new();
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        Requests.Add(new Seen(
+            request.Method,
+            request.RequestUri!.PathAndQuery,
+            request.Headers.Authorization?.ToString(),
+            request.Content?.Headers.ContentType?.ToString(),
+            request.Headers.TryGetValues("Idempotency-Key", out var k) ? k.Single() : null,
+            request.Content is null ? "" : await request.Content.ReadAsStringAsync(cancellationToken)));
+        var (status, body, retryAfter) = Answers.Dequeue();
+        var response = new HttpResponseMessage((HttpStatusCode)status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        if (retryAfter is not null)
+        {
+            response.Headers.TryAddWithoutValidation("Retry-After", retryAfter);
+        }
+        return response;
+    }
+}
+
+public class ClientTests
+{
+    private readonly FakeHandler _handler = new();
+    private readonly List<TimeSpan> _slept = new();
+
+    private IndravaClient Client() => new(new IndravaClientOptions
+    {
+        ApiKey = "secret",
+        BaseUrl = "https://example.test/",
+        HttpClient = new HttpClient(_handler),
+        Sleeper = (d, _) =>
+        {
+            _slept.Add(d);
+            return Task.CompletedTask;
+        },
+    });
+
+    private void Answer(int status, string body, string? retryAfter = null) => _handler.Answers.Enqueue((status, body, retryAfter));
+
+    [Fact]
+    public void EveryOperationHasAMethod()
+    {
+        var count = typeof(IndravaClient).Assembly.GetTypes()
+            .Where(t => t.Name.EndsWith("Api") && t.IsPublic)
+            .Sum(t => t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly).Length);
+        Assert.Equal(Operations.Table.Count, count);
+        Assert.True(count > 200);
+    }
+
+    [Fact]
+    public void BuildsRequests()
+    {
+        Assert.Equal(("GET", "/posts/a%2Fb", (string?)null), IndravaClient.BuildRequest("posts.get", new { id = "a/b" }));
+        var (_, path, _) = IndravaClient.BuildRequest("posts.list", new { status = new[] { "draft", "failed" }, limit = 5 });
+        Assert.Contains("status%5B%5D=draft", path);
+        Assert.Contains("limit=5", path);
+        var (_, _, body) = IndravaClient.BuildRequest("posts.save", new { action = "draft", parts = Array.Empty<object>(), targets = Array.Empty<object>() });
+        Assert.Equal("draft", JsonNode.Parse(body!)!["action"]!.GetValue<string>());
+        Assert.Throws<ArgumentException>(() => IndravaClient.BuildRequest("posts.get", new { }));
+        Assert.Throws<ArgumentException>(() => IndravaClient.BuildRequest("nope.nope", null));
+    }
+
+    [Fact]
+    public async Task SendsBearerAndJson()
+    {
+        Answer(200, """{"id":"p1"}""");
+        var result = await Client().CallAsync("posts.save", new { action = "draft", parts = Array.Empty<object>(), targets = Array.Empty<object>() },
+            new Dictionary<string, string> { ["Idempotency-Key"] = "k1" });
+        Assert.Equal("p1", result!["id"]!.GetValue<string>());
+        var seen = _handler.Requests[0];
+        Assert.Equal(HttpMethod.Post, seen.Method);
+        Assert.Equal("/api/v1/posts", seen.Uri);
+        Assert.Equal("Bearer secret", seen.Auth);
+        Assert.Equal("k1", seen.Idempotency);
+        Assert.StartsWith("application/json", seen.ContentType);
+    }
+
+    [Fact]
+    public async Task ErrorCarriesStatusAndBody()
+    {
+        Answer(402, """{"code":"PLAN_LIMIT_REACHED","message":"Upgrade"}""");
+        var e = await Assert.ThrowsAsync<IndravaException>(() => Client().Posts.GetAsync(new { id = "x" }));
+        Assert.Equal(402, e.Status);
+        Assert.Equal("PLAN_LIMIT_REACHED", e.Code);
+        Assert.Equal("Upgrade", e.Message);
+    }
+
+    [Fact]
+    public async Task RetriesOn429WithRetryAfter()
+    {
+        Answer(429, "{}", "3");
+        Answer(200, """{"ok":true}""");
+        var result = await Client().Info.MeAsync();
+        Assert.True(result!["ok"]!.GetValue<bool>());
+        Assert.Equal(new[] { TimeSpan.FromSeconds(3) }, _slept);
+        Assert.Equal(2, _handler.Requests.Count);
+    }
+
+    [Fact]
+    public async Task GivesUpAfterMaxRetries()
+    {
+        for (var i = 0; i < 3; i++)
+        {
+            Answer(429, "{}", "1");
+        }
+        var e = await Assert.ThrowsAsync<IndravaException>(() => Client().Info.MeAsync());
+        Assert.Equal(429, e.Status);
+        Assert.Equal(TimeSpan.FromSeconds(1), e.RetryAfter);
+        Assert.Equal(3, _handler.Requests.Count);
+    }
+
+    [Fact]
+    public async Task PagesFollowTheCursor()
+    {
+        Answer(200, """[{"id":"a"},{"id":"b"}]""");
+        Answer(200, """[{"id":"c"}]""");
+        var ids = new List<string>();
+        await foreach (var p in Client().PagesAsync("posts.list", new { limit = 2 }))
+        {
+            ids.Add(p!["id"]!.GetValue<string>());
+        }
+        Assert.Equal(new[] { "a", "b", "c" }, ids);
+        Assert.Contains("cursor=b", _handler.Requests[1].Uri);
+    }
+
+    [Fact]
+    public async Task UploadIsMultipartOutsideTheApiPrefix()
+    {
+        Answer(200, """{"id":"m1"}""");
+        await Client().UploadAsync(new MemoryStream(Encoding.UTF8.GetBytes("bytes")), "a\"b.png", "image/png", "c1");
+        var seen = _handler.Requests[0];
+        Assert.Equal("/media/upload?clientId=c1", seen.Uri);
+        Assert.StartsWith("multipart/form-data; boundary=", seen.ContentType);
+        Assert.Contains("a_b.png", seen.Body);
+    }
+
+    [Fact]
+    public async Task EmptyAnswerIsNull()
+    {
+        Answer(204, "");
+        Assert.Null(await Client().CallAsync("info.me"));
+    }
+}
