@@ -15,7 +15,7 @@ namespace Indrava;
 /// </summary>
 public sealed partial class IndravaClient
 {
-    public const string Version = "0.2.0";
+    public const string Version = "0.2.1";
 
     private static readonly Regex Placeholder = new(@"\{(\w+)\}", RegexOptions.Compiled);
 

@@ -1184,6 +1184,10 @@ public sealed class ChannelsApi
     public Task<JsonNode?> FieldOptionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.fieldOptions", input, null, cancellationToken);
 
+    /// <summary>List the choices of one live settings field (<c>GET /channels/{channelId}/options/{field}</c>)</summary>
+    public Task<JsonNode?> FieldOptionsOfAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channels.fieldOptionsOf", input, null, cancellationToken);
+
     /// <summary>List the choices of a live settings field, the form's values in the body (<c>POST /channels/{channelId}/options</c>)</summary>
     public Task<JsonNode?> FieldOptionsQueryAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.fieldOptionsQuery", input, null, cancellationToken);
@@ -1423,6 +1427,10 @@ public sealed class ConnectionsApi
     /// <summary>Get a hosted link that signs a channel in again (<c>POST /channels/{channelId}/reconnect</c>)</summary>
     public Task<JsonNode?> ReconnectAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("connections.reconnect", input, null, cancellationToken);
+
+    /// <summary>Stop using the workspace's own app for a platform (<c>DELETE /channels/own-app/{provider}</c>)</summary>
+    public Task<JsonNode?> RemoveClientAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("connections.removeClient", input, null, cancellationToken);
 
     /// <summary>Use the workspace's own app for a platform (<c>PUT /channels/own-app/{provider}</c>)</summary>
     public Task<JsonNode?> SetClientAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -2227,6 +2235,10 @@ public sealed class LinksApi
     /// <summary>Create a short link that is not tied to a post (<c>POST /links</c>)</summary>
     public Task<JsonNode?> CreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.create", input, null, cancellationToken);
+
+    /// <summary>How to set up a custom short-link domain (<c>GET /links/domains/{host}/setup</c>)</summary>
+    public Task<JsonNode?> DomainSetupAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.domainSetup", input, null, cancellationToken);
 
     /// <summary>List short links with their clicks, newest first (<c>GET /links</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
