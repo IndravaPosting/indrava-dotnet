@@ -53,6 +53,22 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - `client.WaitUntilSettledAsync(postId)` polls a post until it is published, failed, `partial`, or a draft whose async media failed.
 - Your own `HttpClient` (proxy, handler, timeout): `HttpClient` option.
 
+## Webhooks
+
+```csharp
+// body: the raw request body string; headers: the request headers (name -> value)
+var evt = Webhooks.Verify(body, headers, Environment.GetEnvironmentVariable("INDRAVA_WEBHOOK_SECRET")!);
+if (evt.Type == WebhookEventTypes.PostPublished)
+{
+    var data = (PostPublishedData)Webhooks.DataOf(evt);
+}
+// or, when you know the type: Webhooks.Verify<PostPublishedData>(body, headers, secret).Data
+```
+
+`Verify` checks the Standard Webhooks signature (`webhook-id`, `webhook-timestamp`, `webhook-signature`, HMAC-SHA256,
+constant-time compare, 5-minute tolerance) and throws `WebhookVerificationException` otherwise. Every event type is a
+constant in `WebhookEventTypes`, with a record `<Name>Data` for its payload, generated from the spec.
+
 ## Development
 
 ```sh

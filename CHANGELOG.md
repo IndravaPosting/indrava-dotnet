@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Typed webhook events: `WebhookEventTypes` (all 44 types), a `<Name>Data` record per event and
+  `WebhookEvent<TData>`, generated from the spec's `webhooks`.
+- `Webhooks.Verify(body, headers, secret)`: Standard Webhooks signature check, returns the parsed event.
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

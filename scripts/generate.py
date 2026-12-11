@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates src/Indrava/Generated/{Operations,Api}.cs from openapi.json. Standard library only.
+"""Generates src/Indrava/Generated/{Operations,Api,Webhooks}.cs from openapi.json. Standard library only.
 
     python3 scripts/generate.py
 """
@@ -67,4 +67,64 @@ for g in groups:
     out += f"        {pascal(g)} = new {pascal(g)}Api(this);\n"
 out += "    }\n}\n"
 (OUT / "Api.cs").write_text(out)
-print(f"{len(ops)} operations, {len(groups)} groups")
+
+# Webhook events: one record per <Pascal>Data (nested objects become their own records), the
+# type constants and a type -> data record map.
+schemas = spec["components"]["schemas"]
+events = list(spec.get("webhooks", {}))
+records = []
+
+
+def ident(s):
+    return "".join(pascal(w) for w in re.split(r"[._\-\s]+", s) if w)
+
+
+def cs_type(schema, name):
+    t = schema.get("type")
+    nullable = isinstance(t, list) and "null" in t
+    if isinstance(t, list):
+        t = next((x for x in t if x != "null"), None)
+    if "$ref" in schema:
+        base = schema["$ref"].rsplit("/", 1)[1]
+    elif t == "string":
+        base = "string"
+    elif t == "number":
+        base = "double"
+    elif t == "integer":
+        base = "long"
+    elif t == "boolean":
+        base = "bool"
+    elif t == "array":
+        base = f"IReadOnlyList<{cs_type(schema.get('items', {}), name + 'Item').rstrip('?')}>"
+    elif t == "object" and "properties" in schema:
+        record(name, schema)
+        base = name
+    else:
+        base = "JsonElement"
+    return base + ("?" if nullable else "")
+
+
+def record(name, schema):
+    req = set(schema.get("required", []))
+    params = []
+    for k, v in schema.get("properties", {}).items():
+        typ = cs_type(v, name + ident(k))
+        if k not in req and not typ.endswith("?"):
+            typ += "?"
+        d = v.get("description")
+        params.append((f'    /// <param name="{ident(k)}">{doc(d)}</param>\n' if d else "", f'    [property: JsonPropertyName({cs(k)})] {typ} {ident(k)}'))
+    summary = doc(schema.get("description", f"Payload of a webhook event."))
+    records.append(f"/// <summary>{summary}</summary>\n" + "".join(p[0] for p in params) + f"public sealed record {name}(\n" + ",\n".join(p[1] for p in params) + ");\n")
+
+
+for t in events:
+    record(ident(t) + "Data", {**schemas[ident(t) + "Data"], "description": schemas[ident(t) + "Event"].get("description", "")})
+wh = head + "using System.Text.Json;\nusing System.Text.Json.Serialization;\n\n"
+wh += "/// <summary>The type of every webhook event Indrava sends.</summary>\npublic static class WebhookEventTypes\n{\n"
+wh += "".join(f"    /// <summary>{doc(schemas[ident(t) + 'Event'].get('description', ''))}</summary>\n    public const string {ident(t)} = {cs(t)};\n" for t in events)
+wh += "\n    /// <summary>Every event type.</summary>\n    public static readonly IReadOnlyList<string> All = [" + ", ".join(ident(t) for t in events) + "];\n\n"
+wh += "    /// <summary>The record each event type's <c>data</c> deserializes into.</summary>\n    public static readonly IReadOnlyDictionary<string, Type> DataTypes = new Dictionary<string, Type>\n    {\n"
+wh += "".join(f"        [{ident(t)}] = typeof({ident(t)}Data),\n" for t in events) + "    };\n}\n\n"
+wh += "\n".join(records)
+(OUT / "Webhooks.cs").write_text(wh)
+print(f"{len(ops)} operations, {len(groups)} groups, {len(events)} webhook events")
