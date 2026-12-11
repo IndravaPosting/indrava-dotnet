@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The .NET client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (694 of them, generated from [`openapi.json`](openapi.json)) on `net8.0`, with no dependency beyond
+public API (701 of them, generated from [`openapi.json`](openapi.json)) on `net8.0`, with no dependency beyond
 `HttpClient` and `System.Text.Json`.
 
 ## Install

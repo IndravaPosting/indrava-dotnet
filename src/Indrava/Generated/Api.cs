@@ -1172,6 +1172,14 @@ public sealed class ChannelTemplatesApi
     public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channelTemplates.get", input, null, cancellationToken);
 
+    /// <summary>List every channel's post template (<c>GET /channels/templates</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.list", input, null, cancellationToken);
+
+    /// <summary>Change part of a channel's post template (<c>PATCH /channels/{channelId}/template</c>)</summary>
+    public Task<JsonNode?> PatchAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.patch", input, null, cancellationToken);
+
     /// <summary>Remove a channel's post template (<c>DELETE /channels/{channelId}/template</c>)</summary>
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channelTemplates.remove", input, null, cancellationToken);
@@ -1179,6 +1187,10 @@ public sealed class ChannelTemplatesApi
     /// <summary>Set a channel's post template (<c>PUT /channels/{channelId}/template</c>)</summary>
     public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channelTemplates.save", input, null, cancellationToken);
+
+    /// <summary>Set the post template of many channels (<c>PUT /channels/templates</c>)</summary>
+    public Task<JsonNode?> SaveManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.saveMany", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>channels</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -2264,6 +2276,10 @@ public sealed class LinksApi
     public Task<JsonNode?> AddDomainAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.addDomain", input, null, cancellationToken);
 
+    /// <summary>Apply a link preset (<c>POST /links/presets/{name}/apply</c>)</summary>
+    public Task<JsonNode?> ApplyPresetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.applyPreset", input, null, cancellationToken);
+
     /// <summary>Connect a shortener account (<c>POST /links/shorteners</c>)</summary>
     public Task<JsonNode?> ConnectShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.connectShortener", input, null, cancellationToken);
@@ -2280,6 +2296,10 @@ public sealed class LinksApi
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.list", input, null, cancellationToken);
 
+    /// <summary>List the link presets (<c>GET /links/presets</c>)</summary>
+    public Task<JsonNode?> PresetsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.presets", input, null, cancellationToken);
+
     /// <summary>Delete a short link (<c>DELETE /links/{id}</c>)</summary>
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.remove", input, null, cancellationToken);
@@ -2292,6 +2312,10 @@ public sealed class LinksApi
     public Task<JsonNode?> RemoveShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.removeShortener", input, null, cancellationToken);
 
+    /// <summary>The UTM tags one channel's links would get (<c>GET /links/utm/resolve</c>)</summary>
+    public Task<JsonNode?> ResolveUtmAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.resolveUtm", input, null, cancellationToken);
+
     /// <summary>Choose the shortener one channel's links go through (<c>PUT /links/channels/{channelId}/shortener</c>)</summary>
     public Task<JsonNode?> SetChannelShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.setChannelShortener", input, null, cancellationToken);
@@ -2299,6 +2323,10 @@ public sealed class LinksApi
     /// <summary>Set or clear one channel's UTM template (<c>PUT /links/channels/{channelId}/utm</c>)</summary>
     public Task<JsonNode?> SetChannelUtmAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.setChannelUtm", input, null, cancellationToken);
+
+    /// <summary>Set the UTM template of many channels (<c>PUT /links/channels/utm</c>)</summary>
+    public Task<JsonNode?> SetManyChannelUtmAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.setManyChannelUtm", input, null, cancellationToken);
 
     /// <summary>Link settings: shortening, UTM templates, shorteners and custom domains (<c>GET /links/settings</c>)</summary>
     public Task<JsonNode?> SettingsAsync(object? input = null, CancellationToken cancellationToken = default) =>
