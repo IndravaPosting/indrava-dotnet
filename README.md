@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The .NET client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (270 of them, generated from [`openapi.json`](openapi.json)) on `net8.0`, with no dependency beyond
+public API (686 of them, generated from [`openapi.json`](openapi.json)) on `net8.0`, with no dependency beyond
 `HttpClient` and `System.Text.Json`.
 
 ## Install
@@ -47,8 +47,10 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - Base URL: `BaseUrl` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
 - Errors: a non-2xx answer throws `IndravaException` with `Status`, `Body`, `Code`, `ErrorData` and `RetryAfter`.
 - Retries: a 429 is retried up to `MaxRetries` (default 2) after the `Retry-After` wait.
-- Paging: `client.PagesAsync("posts.list", new { limit = 100 })` yields every item, following `cursor`.
+- Paging: `client.PagesAsync("posts.list", new { limit = 100 })` yields every item, following the `X-Next-Cursor` header.
 - Uploads: `client.UploadAsync(stream, "photo.png", "image/png")` returns the media item; use its `id` in `mediaIds`.
+- Large files: `client.UploadFileAsync(File.OpenRead(path), "video.mp4")` uses the resumable upload (`resume`, `onProgress`); `ImportUrlAsync(url)` fetches a public URL; `WaitForMediaAsync(id)` waits until the library has it.
+- `client.WaitUntilSettledAsync(postId)` polls a post until it is published, failed, `partial`, or a draft whose async media failed.
 - Your own `HttpClient` (proxy, handler, timeout): `HttpClient` option.
 
 ## Development

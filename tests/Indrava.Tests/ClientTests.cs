@@ -12,6 +12,7 @@ public sealed class FakeHandler : HttpMessageHandler
     public sealed record Seen(HttpMethod Method, string Uri, string? Auth, string? ContentType, string? Idempotency, string Body);
 
     public List<Seen> Requests { get; } = new();
+    public Dictionary<string, string> NextHeaders { get; } = new();
     public Queue<(int Status, string Body, string? RetryAfter)> Answers { get; } = new();
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -25,6 +26,14 @@ public sealed class FakeHandler : HttpMessageHandler
             request.Content is null ? "" : await request.Content.ReadAsStringAsync(cancellationToken)));
         var (status, body, retryAfter) = Answers.Dequeue();
         var response = new HttpResponseMessage((HttpStatusCode)status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        if (NextHeaders.Count > 0)
+        {
+            foreach (var (hk, hv) in NextHeaders)
+            {
+                response.Headers.TryAddWithoutValidation(hk, hv);
+            }
+            NextHeaders.Clear();
+        }
         if (retryAfter is not null)
         {
             response.Headers.TryAddWithoutValidation("Retry-After", retryAfter);
@@ -147,6 +156,82 @@ public class ClientTests
         Assert.Equal("/media/upload?clientId=c1", seen.Uri);
         Assert.StartsWith("multipart/form-data; boundary=", seen.ContentType);
         Assert.Contains("a_b.png", seen.Body);
+    }
+
+    [Fact]
+    public async Task PagesFollowXNextCursor()
+    {
+        _handler.NextHeaders["X-Next-Cursor"] = "srv";
+        Answer(200, """[{"id":"a"}]""");
+        Answer(200, """[{"id":"b"}]""");
+        var ids = new List<string>();
+        await foreach (var p in Client().PagesAsync("posts.list", new { limit = 5 }))
+        {
+            ids.Add(p!["id"]!.GetValue<string>());
+        }
+        Assert.Equal(new[] { "a", "b" }, ids);
+        Assert.Contains("cursor=srv", _handler.Requests[1].Uri);
+    }
+
+    [Fact]
+    public async Task WaitUntilSettledPollsUntilDone()
+    {
+        Answer(200, """{"id":"p","status":"publishing"}""");
+        Answer(200, """{"id":"p","status":"partial"}""");
+        var post = await Client().WaitUntilSettledAsync("p");
+        Assert.Equal("partial", post!["status"]!.GetValue<string>());
+        Assert.Equal(new[] { TimeSpan.FromSeconds(2) }, _slept);
+        await Assert.ThrowsAsync<TimeoutException>(() =>
+        {
+            Answer(200, """{"id":"p","status":"scheduled"}""");
+            return Client().WaitUntilSettledAsync("p", TimeSpan.FromSeconds(1));
+        });
+    }
+
+    [Fact]
+    public async Task WaitForMediaWaitsOut404()
+    {
+        Answer(404, """{"code":"NOT_FOUND"}""");
+        Answer(200, """{"id":"m"}""");
+        Assert.Equal("m", (await Client().WaitForMediaAsync("m"))!["id"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task ImportUrlPostsTheUrl()
+    {
+        Answer(200, """{"id":"m"}""");
+        await Client().ImportUrlAsync("https://x.test/a.png", new { clientId = "c" });
+        Assert.Equal("/api/v1/media/import", _handler.Requests[0].Uri);
+        Assert.Contains("\"url\":\"https://x.test/a.png\"", _handler.Requests[0].Body);
+    }
+
+    [Fact]
+    public async Task UploadFileSendsPiecesAndResyncsOn409()
+    {
+        Answer(200, """{"id":"u1","chunkBytes":4,"direct":false}""");
+        Answer(200, """{"offset":4}""");
+        Answer(409, """{"offset":8}""");
+        Answer(200, """{"offset":10}""");
+        Answer(200, """{"id":"m1"}""");
+        var sent = new List<long>();
+        var media = await Client().UploadFileAsync(new MemoryStream(new byte[10]), "v.mp4", onProgress: p => sent.Add(p.Sent));
+        Assert.Equal("m1", media!["id"]!.GetValue<string>());
+        Assert.Equal(new long[] { 4, 8, 10 }, sent);
+        Assert.Equal("/media/uploads", _handler.Requests[0].Uri);
+        Assert.Equal(HttpMethod.Patch, _handler.Requests[1].Method);
+        Assert.Equal("/media/uploads/u1/complete", _handler.Requests[4].Uri);
+    }
+
+    [Fact]
+    public async Task UploadFileDirectPutsWithoutBearer()
+    {
+        Answer(200, """{"id":"u1","chunkBytes":8,"direct":true}""");
+        Answer(200, """{"url":"https://store.test/put"}""");
+        Answer(200, "");
+        Answer(200, """{"id":"m1"}""");
+        await Client().UploadFileAsync(new MemoryStream(new byte[5]), "v.mp4");
+        Assert.Equal(HttpMethod.Put, _handler.Requests[2].Method);
+        Assert.Null(_handler.Requests[2].Auth);
     }
 
     [Fact]

@@ -5,6 +5,38 @@ namespace Indrava;
 
 using System.Text.Json.Nodes;
 
+/// <summary>Operations of <c>access</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class AccessApi
+{
+    private readonly IndravaClient _client;
+
+    internal AccessApi(IndravaClient client) => _client = client;
+
+    /// <summary>Give a member a role and the own-posts-only switch (<c>PUT /settings/access/members/{userId}</c>)</summary>
+    public Task<JsonNode?> AssignAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.assign", input, null, cancellationToken);
+
+    /// <summary>Who can use one channel (<c>GET /channels/{id}/access</c>)</summary>
+    public Task<JsonNode?> ForChannelAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.forChannel", input, null, cancellationToken);
+
+    /// <summary>Get the workspace's access overlay (<c>GET /settings/access</c>)</summary>
+    public Task<JsonNode?> OverviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.overview", input, null, cancellationToken);
+
+    /// <summary>Delete a custom role (<c>DELETE /settings/access/roles/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveRoleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.removeRole", input, null, cancellationToken);
+
+    /// <summary>Create or update a custom role (<c>POST /settings/access/roles</c>)</summary>
+    public Task<JsonNode?> SaveRoleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.saveRole", input, null, cancellationToken);
+
+    /// <summary>Set one member's level on one channel (<c>PUT /settings/access/members/{userId}/channels/{channelId}</c>)</summary>
+    public Task<JsonNode?> SetChannelAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("access.setChannel", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>advocacy</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class AdvocacyApi
 {
@@ -12,17 +44,113 @@ public sealed class AdvocacyApi
 
     internal AdvocacyApi(IndravaClient client) => _client = client;
 
+    /// <summary>Add advocates by email (<c>POST /advocacy/advocates</c>)</summary>
+    public Task<JsonNode?> AdvocateAddAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateAdd", input, null, cancellationToken);
+
+    /// <summary>Add a workspace member as an advocate (<c>POST /advocacy/advocates/member</c>)</summary>
+    public Task<JsonNode?> AdvocateAddMemberAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateAddMember", input, null, cancellationToken);
+
+    /// <summary>Mail an advocate their link again (<c>POST /advocacy/advocates/{id}/invite</c>)</summary>
+    public Task<JsonNode?> AdvocateInviteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateInvite", input, null, cancellationToken);
+
+    /// <summary>Get an advocate's personal link (<c>POST /advocacy/advocates/{id}/link</c>)</summary>
+    public Task<JsonNode?> AdvocateLinkAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateLink", input, null, cancellationToken);
+
+    /// <summary>Remove an advocate (<c>DELETE /advocacy/advocates/{id}</c>)</summary>
+    public Task<JsonNode?> AdvocateRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateRemove", input, null, cancellationToken);
+
+    /// <summary>One advocate's advocacy figures (<c>GET /advocacy/advocates/{advocateId}/report</c>)</summary>
+    public Task<JsonNode?> AdvocateReportAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateReport", input, null, cancellationToken);
+
+    /// <summary>Withdraw an advocate's links (<c>POST /advocacy/advocates/{id}/revoke</c>)</summary>
+    public Task<JsonNode?> AdvocateRevokeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateRevoke", input, null, cancellationToken);
+
+    /// <summary>Change an advocate (<c>PATCH /advocacy/advocates/{id}</c>)</summary>
+    public Task<JsonNode?> AdvocateUpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocateUpdate", input, null, cancellationToken);
+
+    /// <summary>List a programme's advocates (<c>GET /advocacy/advocates</c>)</summary>
+    public Task<JsonNode?> AdvocatesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.advocates", input, null, cancellationToken);
+
+    /// <summary>Read the programme's feed now (<c>POST /advocacy/programs/{programId}/feed/run</c>)</summary>
+    public Task<JsonNode?> FeedRunAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.feedRun", input, null, cancellationToken);
+
+    /// <summary>Make a draft story from a post (<c>POST /advocacy/stories/from-post</c>)</summary>
+    public Task<JsonNode?> FromPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.fromPost", input, null, cancellationToken);
+
     /// <summary>Advocacy leaderboard: points, shares and clicks per advocate (<c>GET /advocacy/leaderboard</c>)</summary>
     public Task<JsonNode?> LeaderboardAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("advocacy.leaderboard", input, null, cancellationToken);
+
+    /// <summary>Delete an advocacy programme (<c>DELETE /advocacy/programs/{id}</c>)</summary>
+    public Task<JsonNode?> ProgramRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.programRemove", input, null, cancellationToken);
+
+    /// <summary>Create or update an advocacy programme (<c>POST /advocacy/programs</c>)</summary>
+    public Task<JsonNode?> ProgramSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.programSave", input, null, cancellationToken);
+
+    /// <summary>List advocacy programmes (<c>GET /advocacy/programs</c>)</summary>
+    public Task<JsonNode?> ProgramsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.programs", input, null, cancellationToken);
+
+    /// <summary>Advocacy report of a programme (<c>GET /advocacy/report</c>)</summary>
+    public Task<JsonNode?> ReportAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.report", input, null, cancellationToken);
+
+    /// <summary>Advocacy report as CSV (<c>GET /advocacy/report/csv</c>)</summary>
+    public Task<JsonNode?> ReportCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.reportCsv", input, null, cancellationToken);
+
+    /// <summary>Schedule a story to the caller's own channels (<c>POST /advocacy/stories/{storyId}/schedule</c>)</summary>
+    public Task<JsonNode?> ScheduleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.schedule", input, null, cancellationToken);
 
     /// <summary>List advocacy stories (<c>GET /advocacy/stories</c>)</summary>
     public Task<JsonNode?> StoriesAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("advocacy.stories", input, null, cancellationToken);
 
+    /// <summary>Delete a story (<c>DELETE /advocacy/stories/{id}</c>)</summary>
+    public Task<JsonNode?> StoryRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.storyRemove", input, null, cancellationToken);
+
     /// <summary>Create or update an advocacy story (a draft until published) (<c>POST /advocacy/stories</c>)</summary>
     public Task<JsonNode?> StorySaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("advocacy.storySave", input, null, cancellationToken);
+
+    /// <summary>Publish, archive or reopen a story (<c>POST /advocacy/stories/{id}/status</c>)</summary>
+    public Task<JsonNode?> StoryStatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.storyStatus", input, null, cancellationToken);
+
+    /// <summary>Accept or decline a suggestion (<c>POST /advocacy/suggestions/{id}/decision</c>)</summary>
+    public Task<JsonNode?> SuggestionDecideAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.suggestionDecide", input, null, cancellationToken);
+
+    /// <summary>List advocates' story suggestions (<c>GET /advocacy/suggestions</c>)</summary>
+    public Task<JsonNode?> SuggestionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.suggestions", input, null, cancellationToken);
+
+    /// <summary>Delete a topic (<c>DELETE /advocacy/topics/{id}</c>)</summary>
+    public Task<JsonNode?> TopicRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.topicRemove", input, null, cancellationToken);
+
+    /// <summary>Create or rename a topic (<c>POST /advocacy/topics</c>)</summary>
+    public Task<JsonNode?> TopicSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.topicSave", input, null, cancellationToken);
+
+    /// <summary>List a programme's topics (<c>GET /advocacy/topics</c>)</summary>
+    public Task<JsonNode?> TopicsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("advocacy.topics", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>agent</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -44,6 +172,18 @@ public sealed class AiApi
 
     internal AiApi(IndravaClient client) => _client = client;
 
+    /// <summary>Check a post before it is scheduled (<c>POST /posts/check</c>)</summary>
+    public Task<JsonNode?> CheckAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.check", input, null, cancellationToken);
+
+    /// <summary>List where each platform takes an AI-generated declaration (<c>GET /ai/disclosure</c>)</summary>
+    public Task<JsonNode?> DisclosureAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.disclosure", input, null, cancellationToken);
+
+    /// <summary>Write a post for each channel, in each channel's voice (<c>POST /ai/channel-drafts</c>)</summary>
+    public Task<JsonNode?> DraftAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.draft", input, null, cancellationToken);
+
     /// <summary>List the image and video generators and the credits left (<c>GET /media/generate/options</c>)</summary>
     public Task<JsonNode?> GenerationAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ai.generation", input, null, cancellationToken);
@@ -52,6 +192,18 @@ public sealed class AiApi
     public Task<JsonNode?> ImageAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ai.image", input, null, cancellationToken);
 
+    /// <summary>Rewrite a post with a named action (<c>POST /ai/rewrite-action</c>)</summary>
+    public Task<JsonNode?> RewriteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.rewrite", input, null, cancellationToken);
+
+    /// <summary>Cut a long text into thread parts that fit a channel (<c>POST /posts/split</c>)</summary>
+    public Task<JsonNode?> SplitAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.split", input, null, cancellationToken);
+
+    /// <summary>Get whether AI is available and this month's use (<c>GET /ai/status</c>)</summary>
+    public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.status", input, null, cancellationToken);
+
     /// <summary>Start generating a video into the media library (<c>POST /media/generate/video</c>)</summary>
     public Task<JsonNode?> VideoStartAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ai.videoStart", input, null, cancellationToken);
@@ -59,6 +211,18 @@ public sealed class AiApi
     /// <summary>Get the state of a video generation (<c>GET /media/generate/video/{id}</c>)</summary>
     public Task<JsonNode?> VideoStatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ai.videoStatus", input, null, cancellationToken);
+
+    /// <summary>Get the brand voice (<c>GET /ai/voice</c>)</summary>
+    public Task<JsonNode?> VoiceGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.voice.get", input, null, cancellationToken);
+
+    /// <summary>Learn the voice again from the best posts and the examples (<c>POST /ai/voice/regenerate</c>)</summary>
+    public Task<JsonNode?> VoiceRegenerateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.voice.regenerate", input, null, cancellationToken);
+
+    /// <summary>Set the brand voice (<c>PUT /ai/voice</c>)</summary>
+    public Task<JsonNode?> VoiceSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ai.voice.save", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>aiTools</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -101,12 +265,140 @@ public sealed class AiToolsApi
         _client.CallAsync("aiTools.translate", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>aiWriting</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class AiWritingApi
+{
+    private readonly IndravaClient _client;
+
+    internal AiWritingApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get a channel's AI queue filler (<c>GET /ai/autofill/{channelId}</c>)</summary>
+    public Task<JsonNode?> AutofillGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.autofill.get", input, null, cancellationToken);
+
+    /// <summary>Fill a channel's next empty slot, or its week, now (<c>POST /ai/autofill/{channelId}/run</c>)</summary>
+    public Task<JsonNode?> AutofillRunAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.autofill.run", input, null, cancellationToken);
+
+    /// <summary>Set a channel's AI queue filler (<c>PUT /ai/autofill/{channelId}</c>)</summary>
+    public Task<JsonNode?> AutofillSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.autofill.set", input, null, cancellationToken);
+
+    /// <summary>Write one draft per topic for a channel (<c>POST /ai/batch</c>)</summary>
+    public Task<JsonNode?> BatchAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.batch", input, null, cancellationToken);
+
+    /// <summary>List the built-in writing styles, prompt categories, prompts and commands (<c>GET /ai/catalogue</c>)</summary>
+    public Task<JsonNode?> CatalogueAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.catalogue", input, null, cancellationToken);
+
+    /// <summary>Apply a free instruction to a post or a selection (<c>POST /ai/command</c>)</summary>
+    public Task<JsonNode?> CommandAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.command", input, null, cancellationToken);
+
+    /// <summary>Read the text of a document, audio or video file (<c>POST /ai/extract/file</c>)</summary>
+    public Task<JsonNode?> ExtractFileAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.extract.file", input, null, cancellationToken);
+
+    /// <summary>Read the text of a web page or YouTube video (<c>POST /ai/extract/url</c>)</summary>
+    public Task<JsonNode?> ExtractUrlAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.extract.url", input, null, cancellationToken);
+
+    /// <summary>Judge a post's opening line (<c>POST /ai/hooks/check</c>)</summary>
+    public Task<JsonNode?> HooksCheckAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.hooks.check", input, null, cancellationToken);
+
+    /// <summary>Write thread ideas, opening hooks, a rewritten hook, a story version or endings (<c>POST /ai/hooks</c>)</summary>
+    public Task<JsonNode?> HooksRunAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.hooks.run", input, null, cancellationToken);
+
+    /// <summary>List standing instructions (<c>GET /ai/instructions</c>)</summary>
+    public Task<JsonNode?> InstructionsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.instructions.list", input, null, cancellationToken);
+
+    /// <summary>Set a standing instruction for a command (<c>PUT /ai/instructions</c>)</summary>
+    public Task<JsonNode?> InstructionsSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.instructions.set", input, null, cancellationToken);
+
+    /// <summary>Get the workspace's own AI model (<c>GET /settings/ai-key</c>)</summary>
+    public Task<JsonNode?> OwnKeyGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.ownKey.get", input, null, cancellationToken);
+
+    /// <summary>Stop using the workspace's own AI model (<c>DELETE /settings/ai-key</c>)</summary>
+    public Task<JsonNode?> OwnKeyRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.ownKey.remove", input, null, cancellationToken);
+
+    /// <summary>Use the workspace's own AI model (<c>PUT /settings/ai-key</c>)</summary>
+    public Task<JsonNode?> OwnKeySaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.ownKey.save", input, null, cancellationToken);
+
+    /// <summary>Predict a draft's engagement on a channel (<c>POST /ai/predict</c>)</summary>
+    public Task<JsonNode?> PredictAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.predict", input, null, cancellationToken);
+
+    /// <summary>List saved prompts (<c>GET /ai/prompts</c>)</summary>
+    public Task<JsonNode?> PromptsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.prompts.list", input, null, cancellationToken);
+
+    /// <summary>Delete a saved prompt (<c>DELETE /ai/prompts/{id}</c>)</summary>
+    public Task<JsonNode?> PromptsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.prompts.remove", input, null, cancellationToken);
+
+    /// <summary>Save a prompt (<c>POST /ai/prompts</c>)</summary>
+    public Task<JsonNode?> PromptsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.prompts.save", input, null, cancellationToken);
+
+    /// <summary>Save generated texts as drafts (<c>POST /ai/drafts</c>)</summary>
+    public Task<JsonNode?> SaveDraftsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.saveDrafts", input, null, cancellationToken);
+
+    /// <summary>Rewrite a post as spintax (<c>POST /ai/spintax</c>)</summary>
+    public Task<JsonNode?> SpintaxAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.spintax", input, null, cancellationToken);
+
+    /// <summary>Write a first batch of drafts: one per category per channel (<c>POST /ai/strategy/drafts</c>)</summary>
+    public Task<JsonNode?> StrategyDraftsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.strategy.drafts", input, null, cancellationToken);
+
+    /// <summary>Propose platforms, content categories and a weekly schedule (<c>POST /ai/strategy</c>)</summary>
+    public Task<JsonNode?> StrategyProposeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.strategy.propose", input, null, cancellationToken);
+
+    /// <summary>Translate a post into several languages (<c>POST /ai/translations</c>)</summary>
+    public Task<JsonNode?> TranslateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.translate", input, null, cancellationToken);
+
+    /// <summary>Write 3 to 5 scored versions of a post per channel (<c>POST /ai/versions</c>)</summary>
+    public Task<JsonNode?> VersionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.versions", input, null, cancellationToken);
+
+    /// <summary>Record an edit to, or rejection of, an AI text (<c>POST /ai/voice/feedback</c>)</summary>
+    public Task<JsonNode?> VoiceLearningFeedbackAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.voiceLearning.feedback", input, null, cancellationToken);
+
+    /// <summary>Queue learning the voice from past posts (<c>POST /ai/voice/learn</c>)</summary>
+    public Task<JsonNode?> VoiceLearningFromPostsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.voiceLearning.fromPosts", input, null, cancellationToken);
+
+    /// <summary>Learn the voice from past posts now (<c>POST /ai/voice/learn-now</c>)</summary>
+    public Task<JsonNode?> VoiceLearningFromPostsNowAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.voiceLearning.fromPostsNow", input, null, cancellationToken);
+
+    /// <summary>Learn voice, audience and products from a web page (<c>POST /ai/voice/learn-website</c>)</summary>
+    public Task<JsonNode?> VoiceLearningFromWebsiteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("aiWriting.voiceLearning.fromWebsite", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>analytics</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class AnalyticsApi
 {
     private readonly IndravaClient _client;
 
     internal AnalyticsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Every post of a period, made in Indrava or found on the platform (<c>GET /analytics/all-posts</c>)</summary>
+    public Task<JsonNode?> AllPostsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.allPosts", input, null, cancellationToken);
 
     /// <summary>A channel's audience by age, gender, country, city and language (<c>GET /analytics/channels/{id}/audience</c>)</summary>
     public Task<JsonNode?> AudienceAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -140,9 +432,29 @@ public sealed class AnalyticsApi
     public Task<JsonNode?> OverviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("analytics.overview", input, null, cancellationToken);
 
+    /// <summary>List the platforms that report numbers (<c>GET /analytics/platforms</c>)</summary>
+    public Task<JsonNode?> PlatformsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.platforms", input, null, cancellationToken);
+
+    /// <summary>Latest totals of each post published in the last 90 days (<c>GET /analytics/post-totals</c>)</summary>
+    public Task<JsonNode?> PostTotalsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.postTotals", input, null, cancellationToken);
+
+    /// <summary>The latest numbers of many posts, per channel (<c>GET /analytics/posts/latest</c>)</summary>
+    public Task<JsonNode?> PostsLatestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.postsLatest", input, null, cancellationToken);
+
+    /// <summary>Everything a client report needs for one period (<c>GET /analytics/report</c>)</summary>
+    public Task<JsonNode?> ReportAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.report", input, null, cancellationToken);
+
     /// <summary>Read posts made outside Indrava and the audience split now (<c>POST /analytics/sync-external</c>)</summary>
     public Task<JsonNode?> SyncExternalAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("analytics.syncExternal", input, null, cancellationToken);
+
+    /// <summary>When the numbers were last read and when the next reads run (<c>GET /analytics/sync-status</c>)</summary>
+    public Task<JsonNode?> SyncStatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analytics.syncStatus", input, null, cancellationToken);
 
     /// <summary>Performance per tag in a period (<c>GET /analytics/tags</c>)</summary>
     public Task<JsonNode?> TagsAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -159,6 +471,42 @@ public sealed class AnalyticsPrefsApi
     private readonly IndravaClient _client;
 
     internal AnalyticsPrefsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add a note to the charts on one day (<c>POST /analytics/annotations</c>)</summary>
+    public Task<JsonNode?> AddAnnotationAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.addAnnotation", input, null, cancellationToken);
+
+    /// <summary>Chart notes of a period (<c>GET /analytics/annotations</c>)</summary>
+    public Task<JsonNode?> AnnotationsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.annotations", input, null, cancellationToken);
+
+    /// <summary>List the workspace's metric goals (<c>GET /analytics/goals</c>)</summary>
+    public Task<JsonNode?> GoalsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.goals", input, null, cancellationToken);
+
+    /// <summary>The analytics tiles and columns the caller chose (<c>GET /analytics/metric-set</c>)</summary>
+    public Task<JsonNode?> MetricSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.metricSet", input, null, cancellationToken);
+
+    /// <summary>Score one channel's week again now (<c>POST /analytics/takeaways/{channelId}/refresh</c>)</summary>
+    public Task<JsonNode?> RefreshTakeawayAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.refreshTakeaway", input, null, cancellationToken);
+
+    /// <summary>Delete a chart note (<c>DELETE /analytics/annotations/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAnnotationAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.removeAnnotation", input, null, cancellationToken);
+
+    /// <summary>Remove the goal of one metric (<c>DELETE /settings/analytics-goals/{metric}</c>)</summary>
+    public Task<JsonNode?> RemoveGoalAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.removeGoal", input, null, cancellationToken);
+
+    /// <summary>Choose the analytics tiles and columns to show (<c>PUT /analytics/metric-set</c>)</summary>
+    public Task<JsonNode?> SaveMetricSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.saveMetricSet", input, null, cancellationToken);
+
+    /// <summary>Set the goal of one metric (<c>PUT /settings/analytics-goals</c>)</summary>
+    public Task<JsonNode?> SetGoalAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("analyticsPrefs.setGoal", input, null, cancellationToken);
 
     /// <summary>The weekly score and suggestions of each channel (<c>GET /analytics/takeaways</c>)</summary>
     public Task<JsonNode?> TakeawaysAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -184,9 +532,21 @@ public sealed class ApprovalsApi
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("approvals.list", input, null, cancellationToken);
 
+    /// <summary>Record an approval given outside Indrava (<c>POST /settings/approvals/record</c>)</summary>
+    public Task<JsonNode?> RecordElsewhereAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.recordElsewhere", input, null, cancellationToken);
+
     /// <summary>Submit up to 100 drafts for approval in one call (<c>POST /posts/submissions</c>)</summary>
     public Task<JsonNode?> RequestManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("approvals.requestMany", input, null, cancellationToken);
+
+    /// <summary>Get the approval workflow of the workspace or one client (<c>GET /settings/approvals</c>)</summary>
+    public Task<JsonNode?> SettingsGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.settings.get", input, null, cancellationToken);
+
+    /// <summary>Set the approval workflow of the workspace or one client (<c>PUT /settings/approvals</c>)</summary>
+    public Task<JsonNode?> SettingsSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.settings.set", input, null, cancellationToken);
 
     /// <summary>Submit a draft: for approval, or straight to the calendar when none is needed (<c>POST /posts/{postId}/submit</c>)</summary>
     public Task<JsonNode?> SubmitAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -195,6 +555,34 @@ public sealed class ApprovalsApi
     /// <summary>Take a post back from approval: it becomes a draft again (<c>POST /posts/{postId}/withdraw</c>)</summary>
     public Task<JsonNode?> WithdrawAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("approvals.withdraw", input, null, cancellationToken);
+
+    /// <summary>List named approval workflows (<c>GET /settings/approvals/workflows</c>)</summary>
+    public Task<JsonNode?> WorkflowsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.workflows.list", input, null, cancellationToken);
+
+    /// <summary>Delete a named approval workflow (<c>DELETE /settings/approvals/workflows/{id}</c>)</summary>
+    public Task<JsonNode?> WorkflowsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.workflows.remove", input, null, cancellationToken);
+
+    /// <summary>Create or replace a named approval workflow (<c>POST /settings/approvals/workflows</c>)</summary>
+    public Task<JsonNode?> WorkflowsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("approvals.workflows.save", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>audit</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class AuditApi
+{
+    private readonly IndravaClient _client;
+
+    internal AuditApi(IndravaClient client) => _client = client;
+
+    /// <summary>List the actions the audit trail records (<c>GET /settings/audit/actions</c>)</summary>
+    public Task<JsonNode?> ActionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("audit.actions", input, null, cancellationToken);
+
+    /// <summary>List the workspace's audit trail (<c>GET /settings/audit</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("audit.list", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>automations</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -204,9 +592,21 @@ public sealed class AutomationsApi
 
     internal AutomationsApi(IndravaClient client) => _client = client;
 
+    /// <summary>Platforms comment rules work on (<c>GET /automations/comment-providers</c>)</summary>
+    public Task<JsonNode?> CommentProvidersAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.commentProviders", input, null, cancellationToken);
+
     /// <summary>People who gave an address in an automation flow (<c>GET /automations/contacts</c>)</summary>
     public Task<JsonNode?> ContactsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.contacts", input, null, cancellationToken);
+
+    /// <summary>Flow contacts as CSV (<c>GET /automations/contacts/csv</c>)</summary>
+    public Task<JsonNode?> ContactsCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.contactsCsv", input, null, cancellationToken);
+
+    /// <summary>Rules each channel's new posts join by default (<c>GET /automations/defaults</c>)</summary>
+    public Task<JsonNode?> DefaultsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.defaults", input, null, cancellationToken);
 
     /// <summary>Delete a published post at the platform (the post stays in Indrava) (<c>DELETE /posts/{id}/published</c>)</summary>
     public Task<JsonNode?> DeletePublishedAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -220,9 +620,17 @@ public sealed class AutomationsApi
     public Task<JsonNode?> FollowUpsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.followUps", input, null, cancellationToken);
 
+    /// <summary>The rules a post can be picked for (<c>GET /automations/posts/{postId}</c>)</summary>
+    public Task<JsonNode?> ForPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.forPost", input, null, cancellationToken);
+
     /// <summary>Automation run history across rules, filtered by rule, status and dates (<c>GET /automations/history</c>)</summary>
     public Task<JsonNode?> HistoryAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.history", input, null, cancellationToken);
+
+    /// <summary>A post's timed automation jobs (<c>GET /automations/posts/{postId}/jobs</c>)</summary>
+    public Task<JsonNode?> JobsForPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.jobsForPost", input, null, cancellationToken);
 
     /// <summary>List automation rules (<c>GET /automations</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -232,13 +640,29 @@ public sealed class AutomationsApi
     public Task<JsonNode?> NumbersAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.numbers", input, null, cancellationToken);
 
+    /// <summary>Pick a post for a rule, or take it out (<c>POST /automations/{ruleId}/posts</c>)</summary>
+    public Task<JsonNode?> PickAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.pick", input, null, cancellationToken);
+
     /// <summary>Posts ranked by how many automation runs they brought (<c>GET /automations/posts</c>)</summary>
     public Task<JsonNode?> PostRankingAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.postRanking", input, null, cancellationToken);
 
+    /// <summary>A direct-message campaign's recap (<c>GET /automations/{ruleId}/recap</c>)</summary>
+    public Task<JsonNode?> RecapAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.recap", input, null, cancellationToken);
+
     /// <summary>Delete an automation rule and its run history (<c>DELETE /automations/{id}</c>)</summary>
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.remove", input, null, cancellationToken);
+
+    /// <summary>Set the order rules see a message in (<c>POST /automations/order</c>)</summary>
+    public Task<JsonNode?> ReorderAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.reorder", input, null, cancellationToken);
+
+    /// <summary>Platforms a repost action works on (<c>GET /automations/repost-providers</c>)</summary>
+    public Task<JsonNode?> RepostProvidersAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.repostProviders", input, null, cancellationToken);
 
     /// <summary>A rule's 50 newest runs: what it did, or why it could not (<c>GET /automations/{ruleId}/runs</c>)</summary>
     public Task<JsonNode?> RunsAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -247,6 +671,50 @@ public sealed class AutomationsApi
     /// <summary>Create an automation rule, or with `id` change one (<c>POST /automations</c>)</summary>
     public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("automations.save", input, null, cancellationToken);
+
+    /// <summary>Create a rule-builder rule, or with `id` change one (<c>POST /automations/rules</c>)</summary>
+    public Task<JsonNode?> SaveRuleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.saveRule", input, null, cancellationToken);
+
+    /// <summary>Set the rules a channel's new posts join (<c>PUT /automations/defaults/{channelId}</c>)</summary>
+    public Task<JsonNode?> SetDefaultsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.setDefaults", input, null, cancellationToken);
+
+    /// <summary>Ready-made rule structures (<c>GET /automations/templates</c>)</summary>
+    public Task<JsonNode?> TemplatesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.templates", input, null, cancellationToken);
+
+    /// <summary>Try a comment rule without saving it (<c>POST /automations/test</c>)</summary>
+    public Task<JsonNode?> TestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.test", input, null, cancellationToken);
+
+    /// <summary>Automatic answers used this month (<c>GET /automations/usage</c>)</summary>
+    public Task<JsonNode?> UsageAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("automations.usage", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>billing</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class BillingApi
+{
+    private readonly IndravaClient _client;
+
+    internal BillingApi(IndravaClient client) => _client = client;
+
+    /// <summary>List the workspace's invoices (<c>GET /settings/billing/invoices</c>)</summary>
+    public Task<JsonNode?> InvoicesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("billing.invoices", input, null, cancellationToken);
+
+    /// <summary>Preview the next invoice after a plan change (<c>GET /settings/billing/preview</c>)</summary>
+    public Task<JsonNode?> PreviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("billing.preview", input, null, cancellationToken);
+
+    /// <summary>The discount offered in place of cancelling (<c>GET /settings/billing/retention</c>)</summary>
+    public Task<JsonNode?> RetentionAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("billing.retention", input, null, cancellationToken);
+
+    /// <summary>The workspace's plan, usage of each limit and the plans on offer (<c>GET /usage/billing</c>)</summary>
+    public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("billing.status", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>bio</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -256,13 +724,149 @@ public sealed class BioApi
 
     internal BioApi(IndravaClient client) => _client = client;
 
+    /// <summary>Copy a page under a new address (<c>POST /links/bio/{id}/clone</c>)</summary>
+    public Task<JsonNode?> CloneAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.clone", input, null, cancellationToken);
+
+    /// <summary>Read a public Linktree page into a draft (<c>POST /links/bio/import-linktree</c>)</summary>
+    public Task<JsonNode?> ImportLinktreeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.importLinktree", input, null, cancellationToken);
+
+    /// <summary>Add a channel's last 50 posts to the grid (<c>POST /links/bio/import-posts</c>)</summary>
+    public Task<JsonNode?> ImportPostsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.importPosts", input, null, cancellationToken);
+
     /// <summary>List link-in-bio pages with their public addresses (<c>GET /links/bio</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("bio.list", input, null, cancellationToken);
 
+    /// <summary>A post's links in the page grid (<c>GET /links/bio/posts/{postId}</c>)</summary>
+    public Task<JsonNode?> PostLinksAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.postLinks", input, null, cancellationToken);
+
+    /// <summary>Render an unsaved page as HTML (<c>POST /links/bio/preview</c>)</summary>
+    public Task<JsonNode?> PreviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.preview", input, null, cancellationToken);
+
+    /// <summary>Delete a link-in-bio page (<c>DELETE /links/bio/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.remove", input, null, cancellationToken);
+
+    /// <summary>Delete one sign-up (<c>DELETE /links/bio/signups/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveSignupAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.removeSignup", input, null, cancellationToken);
+
+    /// <summary>Create or replace a link-in-bio page (<c>POST /links/bio</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.save", input, null, cancellationToken);
+
+    /// <summary>Put a post in the page grid with its links (<c>PUT /links/bio/posts/{postId}</c>)</summary>
+    public Task<JsonNode?> SetPostLinksAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.setPostLinks", input, null, cancellationToken);
+
+    /// <summary>List the addresses left in a page's sign-up form (<c>GET /links/bio/{id}/signups</c>)</summary>
+    public Task<JsonNode?> SignupsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.signups", input, null, cancellationToken);
+
+    /// <summary>A page's sign-ups as CSV (<c>GET /links/bio/{id}/signups.csv</c>)</summary>
+    public Task<JsonNode?> SignupsCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.signupsCsv", input, null, cancellationToken);
+
     /// <summary>Views, clicks and click-through of a bio page (<c>GET /links/bio/{id}/stats</c>)</summary>
     public Task<JsonNode?> StatsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("bio.stats", input, null, cancellationToken);
+
+    /// <summary>A page's numbers as CSV (<c>GET /links/bio/{id}/stats.csv</c>)</summary>
+    public Task<JsonNode?> StatsCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bio.statsCsv", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>board</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class BoardApi
+{
+    private readonly IndravaClient _client;
+
+    internal BoardApi(IndravaClient client) => _client = client;
+
+    /// <summary>Assign posts to a member (<c>POST /posts/board/assignee</c>)</summary>
+    public Task<JsonNode?> AssignAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.assign", input, null, cancellationToken);
+
+    /// <summary>Stage and assignee of posts (<c>GET /posts/board/assignments</c>)</summary>
+    public Task<JsonNode?> AssignmentsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.assignments", input, null, cancellationToken);
+
+    /// <summary>Next free posting times of a channel (<c>GET /slots/{channelId}/free</c>)</summary>
+    public Task<JsonNode?> FreeSlotsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.freeSlots", input, null, cancellationToken);
+
+    /// <summary>A channel's feed grid (<c>GET /posts/board/grid/{channelId}</c>)</summary>
+    public Task<JsonNode?> GridAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.grid", input, null, cancellationToken);
+
+    /// <summary>Move posts to a stage (<c>POST /posts/board/stage</c>)</summary>
+    public Task<JsonNode?> SetStageAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.setStage", input, null, cancellationToken);
+
+    /// <summary>Delete a board stage (<c>DELETE /settings/board-stages/{id}</c>)</summary>
+    public Task<JsonNode?> StageRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.stageRemove", input, null, cancellationToken);
+
+    /// <summary>Reorder the board's stages (<c>PUT /settings/board-stages/order</c>)</summary>
+    public Task<JsonNode?> StageReorderAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.stageReorder", input, null, cancellationToken);
+
+    /// <summary>Create or rename a board stage (<c>POST /settings/board-stages</c>)</summary>
+    public Task<JsonNode?> StageSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.stageSave", input, null, cancellationToken);
+
+    /// <summary>List the board's stages (<c>GET /posts/board/stages</c>)</summary>
+    public Task<JsonNode?> StagesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("board.stages", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>brandKit</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class BrandKitApi
+{
+    private readonly IndravaClient _client;
+
+    internal BrandKitApi(IndravaClient client) => _client = client;
+
+    /// <summary>The brand kit templates are filled with (<c>GET /designs/brand-kit</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("brandKit.get", input, null, cancellationToken);
+
+    /// <summary>Reset the brand kit (<c>DELETE /settings/brand-kit</c>)</summary>
+    public Task<JsonNode?> ResetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("brandKit.reset", input, null, cancellationToken);
+
+    /// <summary>Save the brand kit (<c>PUT /settings/brand-kit</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("brandKit.save", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>branding</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class BrandingApi
+{
+    private readonly IndravaClient _client;
+
+    internal BrandingApi(IndravaClient client) => _client = client;
+
+    /// <summary>Clear the white-label brand (<c>DELETE /settings/branding</c>)</summary>
+    public Task<JsonNode?> ClearAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("branding.clear", input, null, cancellationToken);
+
+    /// <summary>The brand the app shows the caller (<c>GET /settings/branding/current</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("branding.get", input, null, cancellationToken);
+
+    /// <summary>Save the white-label brand (<c>PUT /settings/branding</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("branding.save", input, null, cancellationToken);
+
+    /// <summary>The stored white-label brand (<c>GET /settings/branding</c>)</summary>
+    public Task<JsonNode?> SettingsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("branding.settings", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>broadcasts</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -271,6 +875,22 @@ public sealed class BroadcastsApi
     private readonly IndravaClient _client;
 
     internal BroadcastsApi(IndravaClient client) => _client = client;
+
+    /// <summary>What went out under a broadcast campaign, per partner (<c>GET /broadcasts/campaigns/{campaignId}/history</c>)</summary>
+    public Task<JsonNode?> CampaignsHistoryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.campaigns.history", input, null, cancellationToken);
+
+    /// <summary>List broadcast campaigns (<c>GET /broadcasts/campaigns</c>)</summary>
+    public Task<JsonNode?> CampaignsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.campaigns.list", input, null, cancellationToken);
+
+    /// <summary>Delete a broadcast campaign (<c>DELETE /broadcasts/campaigns/{id}</c>)</summary>
+    public Task<JsonNode?> CampaignsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.campaigns.remove", input, null, cancellationToken);
+
+    /// <summary>Create a broadcast campaign, or change one with `id` (<c>POST /broadcasts/campaigns</c>)</summary>
+    public Task<JsonNode?> CampaignsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.campaigns.save", input, null, cancellationToken);
 
     /// <summary>Export broadcast groups and saved messages (<c>GET /broadcasts/export</c>)</summary>
     public Task<JsonNode?> ExportAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -287,6 +907,10 @@ public sealed class BroadcastsApi
     /// <summary>Set a group's partners (<c>PUT /broadcasts/groups/{id}/members</c>)</summary>
     public Task<JsonNode?> GroupsMembersAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("broadcasts.groups.members", input, null, cancellationToken);
+
+    /// <summary>Change some fields of a broadcast group (<c>PATCH /broadcasts/groups/{id}</c>)</summary>
+    public Task<JsonNode?> GroupsPatchAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.groups.patch", input, null, cancellationToken);
 
     /// <summary>Delete a broadcast group (<c>DELETE /broadcasts/groups/{id}</c>)</summary>
     public Task<JsonNode?> GroupsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -324,6 +948,14 @@ public sealed class BroadcastsApi
     public Task<JsonNode?> MessagesVersionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("broadcasts.messages.versions", input, null, cancellationToken);
 
+    /// <summary>Change the same fields on many broadcast partners (<c>POST /broadcasts/partners/bulk</c>)</summary>
+    public Task<JsonNode?> PartnersBulkAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.partners.bulk", input, null, cancellationToken);
+
+    /// <summary>Check partner webhooks without posting (<c>POST /broadcasts/partners/check</c>)</summary>
+    public Task<JsonNode?> PartnersCheckAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.partners.check", input, null, cancellationToken);
+
     /// <summary>Export broadcast partners (<c>GET /broadcasts/partners/export</c>)</summary>
     public Task<JsonNode?> PartnersExportAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("broadcasts.partners.export", input, null, cancellationToken);
@@ -335,6 +967,10 @@ public sealed class BroadcastsApi
     /// <summary>List broadcast partners (<c>GET /broadcasts/partners</c>)</summary>
     public Task<JsonNode?> PartnersListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("broadcasts.partners.list", input, null, cancellationToken);
+
+    /// <summary>Change some fields of a broadcast partner (<c>PATCH /broadcasts/partners/{id}</c>)</summary>
+    public Task<JsonNode?> PartnersPatchAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.partners.patch", input, null, cancellationToken);
 
     /// <summary>Delete a broadcast partner (<c>DELETE /broadcasts/partners/{id}</c>)</summary>
     public Task<JsonNode?> PartnersRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -363,6 +999,10 @@ public sealed class BroadcastsApi
     /// <summary>Preview a broadcast for one partner (<c>POST /broadcasts/preview</c>)</summary>
     public Task<JsonNode?> PreviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("broadcasts.preview", input, null, cancellationToken);
+
+    /// <summary>Send a group's broadcast to its test webhook (<c>POST /broadcasts/send-test</c>)</summary>
+    public Task<JsonNode?> SendTestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("broadcasts.sendTest", input, null, cancellationToken);
 
     /// <summary>List what each partner received (<c>GET /broadcasts/sends</c>)</summary>
     public Task<JsonNode?> SendsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -404,6 +1044,10 @@ public sealed class BulkApi
 
     internal BulkApi(IndravaClient client) => _client = client;
 
+    /// <summary>Import one row (<c>POST /posts/bulk/row</c>)</summary>
+    public Task<JsonNode?> CreateRowAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bulk.createRow", input, null, cancellationToken);
+
     /// <summary>Export the plan as a CSV (<c>GET /posts/export/plan</c>)</summary>
     public Task<JsonNode?> ExportAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("bulk.export", input, null, cancellationToken);
@@ -412,9 +1056,89 @@ public sealed class BulkApi
     public Task<JsonNode?> ImportAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("bulk.import", input, null, cancellationToken);
 
+    /// <summary>Read the title and description of many addresses (<c>POST /posts/bulk/links</c>)</summary>
+    public Task<JsonNode?> LinksAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bulk.links", input, null, cancellationToken);
+
+    /// <summary>Send one pin to many boards (<c>POST /posts/bulk/pinterest</c>)</summary>
+    public Task<JsonNode?> PinterestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bulk.pinterest", input, null, cancellationToken);
+
     /// <summary>Download the CSV template for bulk import (<c>GET /posts/import/template</c>)</summary>
     public Task<JsonNode?> TemplateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("bulk.template", input, null, cancellationToken);
+
+    /// <summary>Check import rows without creating anything (<c>POST /posts/bulk/validate</c>)</summary>
+    public Task<JsonNode?> ValidateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("bulk.validate", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>campaigns</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class CampaignsApi
+{
+    private readonly IndravaClient _client;
+
+    internal CampaignsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add posts to a campaign (<c>POST /posts/campaigns/{campaignId}/posts</c>)</summary>
+    public Task<JsonNode?> AttachAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.attach", input, null, cancellationToken);
+
+    /// <summary>Take posts out of a campaign (<c>POST /posts/campaigns/{campaignId}/posts/remove</c>)</summary>
+    public Task<JsonNode?> DetachAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.detach", input, null, cancellationToken);
+
+    /// <summary>Campaigns of some posts (<c>GET /posts/campaigns/by-post</c>)</summary>
+    public Task<JsonNode?> ForPostsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.forPosts", input, null, cancellationToken);
+
+    /// <summary>Get a campaign with its numbers (<c>GET /posts/campaigns/{id}</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.get", input, null, cancellationToken);
+
+    /// <summary>Write a campaign's summary with AI (<c>POST /posts/campaigns/{id}/insights</c>)</summary>
+    public Task<JsonNode?> InsightsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.insights", input, null, cancellationToken);
+
+    /// <summary>List campaigns (<c>GET /posts/campaigns</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.list", input, null, cancellationToken);
+
+    /// <summary>Delete a campaign (<c>DELETE /posts/campaigns/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.remove", input, null, cancellationToken);
+
+    /// <summary>Create or update a campaign (<c>POST /posts/campaigns</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.save", input, null, cancellationToken);
+
+    /// <summary>Make a public link to a campaign (<c>POST /posts/campaigns/{id}/share</c>)</summary>
+    public Task<JsonNode?> ShareAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.share", input, null, cancellationToken);
+
+    /// <summary>Withdraw a campaign's public link (<c>DELETE /posts/campaigns/{id}/share</c>)</summary>
+    public Task<JsonNode?> UnshareAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("campaigns.unshare", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>channelMove</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ChannelMoveApi
+{
+    private readonly IndravaClient _client;
+
+    internal ChannelMoveApi(IndravaClient client) => _client = client;
+
+    /// <summary>Move channels, with their logins and history, to another workspace you manage (<c>POST /channels/move</c>)</summary>
+    public Task<JsonNode?> MoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelMove.move", input, null, cancellationToken);
+
+    /// <summary>The workspaces these channels can move to, and the channels that go with them (<c>POST /channels/move/options</c>)</summary>
+    public Task<JsonNode?> OptionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelMove.options", input, null, cancellationToken);
+
+    /// <summary>Create a workspace you administer, to move channels into (<c>POST /channels/move/workspace</c>)</summary>
+    public Task<JsonNode?> WorkspaceAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelMove.workspace", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>channelSets</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -456,9 +1180,13 @@ public sealed class ChannelsApi
     public Task<JsonNode?> EnableAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.enable", input, null, cancellationToken);
 
-    /// <summary>List the choices of a live settings field (<c>GET /channels/{channelId}/options</c>)</summary>
+    /// <summary>List the choices of the live settings fields (<c>GET /channels/{channelId}/options</c>)</summary>
     public Task<JsonNode?> FieldOptionsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.fieldOptions", input, null, cancellationToken);
+
+    /// <summary>List the choices of a live settings field, the form's values in the body (<c>POST /channels/{channelId}/options</c>)</summary>
+    public Task<JsonNode?> FieldOptionsQueryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channels.fieldOptionsQuery", input, null, cancellationToken);
 
     /// <summary>Get one channel with its platform's rules (<c>GET /channels/{id}</c>)</summary>
     public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -480,13 +1208,17 @@ public sealed class ChannelsApi
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.remove", input, null, cancellationToken);
 
-    /// <summary>Give a channel a display name of your own (<c>PATCH /channels/{id}</c>)</summary>
+    /// <summary>Rename a channel or set the post settings its posts start with (<c>PATCH /channels/{id}</c>)</summary>
     public Task<JsonNode?> RenameAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.rename", input, null, cancellationToken);
 
     /// <summary>Save a channel's own preferences (<c>PUT /channels/{id}/preferences</c>)</summary>
     public Task<JsonNode?> SetPreferencesAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("channels.setPreferences", input, null, cancellationToken);
+
+    /// <summary>Make a channel private to the caller, or release it (<c>PUT /channels/{id}/private</c>)</summary>
+    public Task<JsonNode?> SetPrivateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channels.setPrivate", input, null, cancellationToken);
 
     /// <summary>Replace the credentials of a channel that connects with fields (<c>PUT /channels/{id}/credentials</c>)</summary>
     public Task<JsonNode?> UpdateCredentialsAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -500,9 +1232,29 @@ public sealed class ClientsApi
 
     internal ClientsApi(IndravaClient client) => _client = client;
 
+    /// <summary>Move channels and posts to a client, or to none with `clientId: null` (<c>POST /clients/assign</c>)</summary>
+    public Task<JsonNode?> AssignAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("clients.assign", input, null, cancellationToken);
+
     /// <summary>List clients (<c>GET /clients</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("clients.list", input, null, cancellationToken);
+
+    /// <summary>List members limited to some clients (<c>GET /clients/members</c>)</summary>
+    public Task<JsonNode?> MembersListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("clients.members.list", input, null, cancellationToken);
+
+    /// <summary>Limit a member to some clients (<c>PUT /clients/members/{userId}</c>)</summary>
+    public Task<JsonNode?> MembersSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("clients.members.set", input, null, cancellationToken);
+
+    /// <summary>Delete a client; its channels and posts stay, without a client (<c>DELETE /clients/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("clients.remove", input, null, cancellationToken);
+
+    /// <summary>Create a client, or rename one with `id` (<c>POST /clients</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("clients.save", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>comments</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -552,9 +1304,89 @@ public sealed class CompetitorsApi
     public Task<JsonNode?> AddAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("competitors.add", input, null, cancellationToken);
 
+    /// <summary>One competitor in detail (<c>GET /competitors/{id}</c>)</summary>
+    public Task<JsonNode?> DetailAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("competitors.detail", input, null, cancellationToken);
+
     /// <summary>List the followed competitors with their numbers (<c>GET /competitors</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("competitors.list", input, null, cancellationToken);
+
+    /// <summary>List networks whose accounts can be followed (<c>GET /competitors/networks</c>)</summary>
+    public Task<JsonNode?> NetworksAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("competitors.networks", input, null, cancellationToken);
+
+    /// <summary>Read a competitor's numbers now (<c>POST /competitors/{id}/refresh</c>)</summary>
+    public Task<JsonNode?> RefreshAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("competitors.refresh", input, null, cancellationToken);
+
+    /// <summary>Stop following a competitor (<c>DELETE /competitors/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("competitors.remove", input, null, cancellationToken);
+
+    /// <summary>Star or unstar a competitor (<c>POST /competitors/{id}/star</c>)</summary>
+    public Task<JsonNode?> StarAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("competitors.star", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>compose</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ComposeApi
+{
+    private readonly IndravaClient _client;
+
+    internal ComposeApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get a public page's link card (<c>GET /posts/link-card</c>)</summary>
+    public Task<JsonNode?> LinkCardAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("compose.linkCard", input, null, cancellationToken);
+
+    /// <summary>Check attached media against each channel (<c>POST /posts/media-problems</c>)</summary>
+    public Task<JsonNode?> MediaProblemsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("compose.mediaProblems", input, null, cancellationToken);
+
+    /// <summary>Spread a scheduled post over its channels (<c>POST /posts/{postId}/stagger</c>)</summary>
+    public Task<JsonNode?> StaggerAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("compose.stagger", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>composePrefs</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ComposePrefsApi
+{
+    private readonly IndravaClient _client;
+
+    internal ComposePrefsApi(IndravaClient client) => _client = client;
+
+    /// <summary>List each channel's default post settings (<c>GET /publishing/channel-defaults</c>)</summary>
+    public Task<JsonNode?> ChannelDefaultsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.channelDefaults", input, null, cancellationToken);
+
+    /// <summary>List saved closing posts (<c>GET /publishing/finishers</c>)</summary>
+    public Task<JsonNode?> FinishersAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.finishers", input, null, cancellationToken);
+
+    /// <summary>Get the caller's composer preferences (<c>GET /publishing/compose-preferences</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.get", input, null, cancellationToken);
+
+    /// <summary>Delete a closing post (<c>DELETE /publishing/finishers/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveFinisherAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.removeFinisher", input, null, cancellationToken);
+
+    /// <summary>Replace a channel's default post settings (<c>PUT /publishing/channel-defaults/{channelId}</c>)</summary>
+    public Task<JsonNode?> SaveChannelDefaultAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.saveChannelDefault", input, null, cancellationToken);
+
+    /// <summary>Create or update a closing post (<c>POST /publishing/finishers</c>)</summary>
+    public Task<JsonNode?> SaveFinisherAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.saveFinisher", input, null, cancellationToken);
+
+    /// <summary>Change the caller's composer preferences (<c>PATCH /publishing/compose-preferences</c>)</summary>
+    public Task<JsonNode?> SetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.set", input, null, cancellationToken);
+
+    /// <summary>Set how long publish-now waits so it can be undone (<c>PUT /settings/undo-window</c>)</summary>
+    public Task<JsonNode?> SetUndoAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("composePrefs.setUndo", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>connections</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -564,13 +1396,21 @@ public sealed class ConnectionsApi
 
     internal ConnectionsApi(IndravaClient client) => _client = client;
 
+    /// <summary>The workspace's own app for a platform (<c>GET /channels/own-app/{provider}</c>)</summary>
+    public Task<JsonNode?> ClientAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("connections.client", input, null, cancellationToken);
+
     /// <summary>Finish an OAuth connection after the sign-in (<c>POST /channels/oauth/complete</c>)</summary>
     public Task<JsonNode?> CompleteAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("connections.complete", input, null, cancellationToken);
 
-    /// <summary>Create a one-hour link that lets someone without an account connect a channel (<c>POST /channels/invites</c>)</summary>
+    /// <summary>Create a link that lets someone without an account connect a channel (<c>POST /channels/invites</c>)</summary>
     public Task<JsonNode?> InviteLinkCreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("connections.inviteLink.create", input, null, cancellationToken);
+
+    /// <summary>Whether a connect link was used, and the channels it connected (<c>GET /channels/invites/{id}</c>)</summary>
+    public Task<JsonNode?> InviteLinkGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("connections.inviteLink.get", input, null, cancellationToken);
 
     /// <summary>List the connect links that still work (<c>GET /channels/invites</c>)</summary>
     public Task<JsonNode?> InviteLinkListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -584,6 +1424,10 @@ public sealed class ConnectionsApi
     public Task<JsonNode?> ReconnectAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("connections.reconnect", input, null, cancellationToken);
 
+    /// <summary>Use the workspace's own app for a platform (<c>PUT /channels/own-app/{provider}</c>)</summary>
+    public Task<JsonNode?> SetClientAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("connections.setClient", input, null, cancellationToken);
+
     /// <summary>Get the sign-in URL that connects a channel on an OAuth platform (<c>POST /channels/oauth/start</c>)</summary>
     public Task<JsonNode?> StartAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("connections.start", input, null, cancellationToken);
@@ -593,12 +1437,100 @@ public sealed class ConnectionsApi
         _client.CallAsync("connections.status", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>contacts</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ContactsApi
+{
+    private readonly IndravaClient _client;
+
+    internal ContactsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add a note to a contact (<c>POST /inbox/contacts/{id}/notes</c>)</summary>
+    public Task<JsonNode?> AddNoteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.addNote", input, null, cancellationToken);
+
+    /// <summary>Contacts as CSV (<c>GET /inbox/contacts/csv</c>)</summary>
+    public Task<JsonNode?> ExportCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.exportCsv", input, null, cancellationToken);
+
+    /// <summary>One contact's profile (<c>GET /inbox/contacts/{id}</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.get", input, null, cancellationToken);
+
+    /// <summary>List contacts (<c>GET /inbox/contacts</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.list", input, null, cancellationToken);
+
+    /// <summary>Create a contact list (<c>POST /inbox/contact-lists</c>)</summary>
+    public Task<JsonNode?> ListsCreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.lists.create", input, null, cancellationToken);
+
+    /// <summary>List contact lists (<c>GET /inbox/contact-lists</c>)</summary>
+    public Task<JsonNode?> ListsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.lists.list", input, null, cancellationToken);
+
+    /// <summary>Add contacts to a hand-made list, or take them off (<c>POST /inbox/contact-lists/{id}/members</c>)</summary>
+    public Task<JsonNode?> ListsMembersAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.lists.members", input, null, cancellationToken);
+
+    /// <summary>Refill a list that fills itself (<c>POST /inbox/contact-lists/{id}/rebuild</c>)</summary>
+    public Task<JsonNode?> ListsRebuildAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.lists.rebuild", input, null, cancellationToken);
+
+    /// <summary>Delete a contact list (<c>DELETE /inbox/contact-lists/{id}</c>)</summary>
+    public Task<JsonNode?> ListsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.lists.remove", input, null, cancellationToken);
+
+    /// <summary>Merge another contact into this one (<c>POST /inbox/contacts/{id}/merge</c>)</summary>
+    public Task<JsonNode?> MergeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.merge", input, null, cancellationToken);
+
+    /// <summary>How many contacts there are (<c>GET /inbox/contacts/total</c>)</summary>
+    public Task<JsonNode?> TotalAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.total", input, null, cancellationToken);
+
+    /// <summary>Change a contact (<c>PATCH /inbox/contacts/{id}</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("contacts.update", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>designs</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class DesignsApi
 {
     private readonly IndravaClient _client;
 
     internal DesignsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Write carousels with AI and lay them out (<c>POST /designs/carousel</c>)</summary>
+    public Task<JsonNode?> CarouselAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.carousel", input, null, cancellationToken);
+
+    /// <summary>Fill a template with the brand kit and inputs (<c>POST /designs/templates/{templateId}/fill</c>)</summary>
+    public Task<JsonNode?> FillAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.fill", input, null, cancellationToken);
+
+    /// <summary>Read a web page as card material (<c>POST /designs/from-link</c>)</summary>
+    public Task<JsonNode?> FromLinkAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.fromLink", input, null, cancellationToken);
+
+    /// <summary>Read a post on X, Bluesky or Mastodon as card material (<c>POST /designs/from-post</c>)</summary>
+    public Task<JsonNode?> FromPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.fromPost", input, null, cancellationToken);
+
+    /// <summary>Get one design with its document (<c>GET /designs/{id}</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.get", input, null, cancellationToken);
+
+    /// <summary>List designs (<c>GET /designs</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.list", input, null, cancellationToken);
+
+    /// <summary>Which of these media files no longer exist (<c>GET /designs/missing-media</c>)</summary>
+    public Task<JsonNode?> MissingMediaAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.missingMedia", input, null, cancellationToken);
+
+    /// <summary>Delete a design (<c>DELETE /designs/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.remove", input, null, cancellationToken);
 
     /// <summary>Render a template into library images (<c>POST /designs/render</c>)</summary>
     public Task<JsonNode?> RenderAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -608,9 +1540,109 @@ public sealed class DesignsApi
     public Task<JsonNode?> RenderStatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("designs.renderStatus", input, null, cancellationToken);
 
+    /// <summary>Create or update a design (<c>POST /designs</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.save", input, null, cancellationToken);
+
     /// <summary>List design templates (<c>GET /designs/templates</c>)</summary>
     public Task<JsonNode?> TemplatesListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("designs.templates.list", input, null, cancellationToken);
+
+    /// <summary>Delete a workspace template (<c>DELETE /designs/templates/{id}</c>)</summary>
+    public Task<JsonNode?> TemplatesRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.templates.remove", input, null, cancellationToken);
+
+    /// <summary>Save a page of a design as a workspace template (<c>POST /designs/templates</c>)</summary>
+    public Task<JsonNode?> TemplatesSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("designs.templates.save", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>destinations</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class DestinationsApi
+{
+    private readonly IndravaClient _client;
+
+    internal DestinationsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add a chat destination (<c>POST /settings/destinations</c>)</summary>
+    public Task<JsonNode?> CreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.create", input, null, cancellationToken);
+
+    /// <summary>List the kinds of news a destination can take (<c>GET /settings/destinations/kinds</c>)</summary>
+    public Task<JsonNode?> KindsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.kinds", input, null, cancellationToken);
+
+    /// <summary>List chat destinations for notifications (<c>GET /settings/destinations</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.list", input, null, cancellationToken);
+
+    /// <summary>Delete a chat destination (<c>DELETE /settings/destinations/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.remove", input, null, cancellationToken);
+
+    /// <summary>Send a test message to a chat destination (<c>POST /settings/destinations/test</c>)</summary>
+    public Task<JsonNode?> TestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.test", input, null, cancellationToken);
+
+    /// <summary>Rename a chat destination, change its kinds or switch it (<c>PATCH /settings/destinations/{id}</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("destinations.update", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>developers</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class DevelopersApi
+{
+    private readonly IndravaClient _client;
+
+    internal DevelopersApi(IndravaClient client) => _client = client;
+
+    /// <summary>API facts: base URL, scopes and app events (<c>GET /settings/developers</c>)</summary>
+    public Task<JsonNode?> InfoAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("developers.info", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>drips</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class DripsApi
+{
+    private readonly IndravaClient _client;
+
+    internal DripsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Schedule a drip run's posts (<c>POST /publishing/drips/runs/{id}/approve</c>)</summary>
+    public Task<JsonNode?> ApproveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.approve", input, null, cancellationToken);
+
+    /// <summary>Discard a drip run (<c>POST /publishing/drips/runs/{id}/discard</c>)</summary>
+    public Task<JsonNode?> DiscardAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.discard", input, null, cancellationToken);
+
+    /// <summary>Edit a drip run in review (<c>PUT /publishing/drips/runs/{id}</c>)</summary>
+    public Task<JsonNode?> EditRunAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.editRun", input, null, cancellationToken);
+
+    /// <summary>Delete a drip template (<c>DELETE /publishing/drips/templates/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveTemplateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.removeTemplate", input, null, cancellationToken);
+
+    /// <summary>List drip runs (<c>GET /publishing/drips/runs</c>)</summary>
+    public Task<JsonNode?> RunsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.runs", input, null, cancellationToken);
+
+    /// <summary>Create or update a drip template (<c>POST /publishing/drips/templates</c>)</summary>
+    public Task<JsonNode?> SaveTemplateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.saveTemplate", input, null, cancellationToken);
+
+    /// <summary>Preview the dates a drip template gives (<c>POST /publishing/drips/shape</c>)</summary>
+    public Task<JsonNode?> ShapeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.shape", input, null, cancellationToken);
+
+    /// <summary>Start a drip from a page (<c>POST /publishing/drips/runs</c>)</summary>
+    public Task<JsonNode?> StartAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.start", input, null, cancellationToken);
+
+    /// <summary>List drip templates (<c>GET /publishing/drips/templates</c>)</summary>
+    public Task<JsonNode?> TemplatesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("drips.templates", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>embed</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -685,6 +1717,50 @@ public sealed class EmbedApi
         _client.CallAsync("embed.tenants.setPlan", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>evergreen</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class EvergreenApi
+{
+    private readonly IndravaClient _client;
+
+    internal EvergreenApi(IndravaClient client) => _client = client;
+
+    /// <summary>List which channels fill empty slots from the pool (<c>GET /publishing/evergreen/fills</c>)</summary>
+    public Task<JsonNode?> FillsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.fills", input, null, cancellationToken);
+
+    /// <summary>List the evergreen pool (<c>GET /publishing/evergreen</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.list", input, null, cancellationToken);
+
+    /// <summary>Mark a post evergreen (<c>PUT /publishing/evergreen/{postId}</c>)</summary>
+    public Task<JsonNode?> MarkAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.mark", input, null, cancellationToken);
+
+    /// <summary>Suggest the evergreen post for a slot (<c>GET /publishing/evergreen/proposal</c>)</summary>
+    public Task<JsonNode?> ProposeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.propose", input, null, cancellationToken);
+
+    /// <summary>Schedule a fresh copy of an evergreen post (<c>POST /publishing/evergreen/{postId}/recycle</c>)</summary>
+    public Task<JsonNode?> RecycleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.recycle", input, null, cancellationToken);
+
+    /// <summary>Turn evergreen slot filling on or off for a channel (<c>PUT /publishing/evergreen/fills/{channelId}</c>)</summary>
+    public Task<JsonNode?> SetFillAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.setFill", input, null, cancellationToken);
+
+    /// <summary>Take a post out of the evergreen pool (<c>DELETE /publishing/evergreen/{postId}</c>)</summary>
+    public Task<JsonNode?> UnmarkAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.unmark", input, null, cancellationToken);
+
+    /// <summary>What will probably go out between two dates (<c>GET /publishing/upcoming</c>)</summary>
+    public Task<JsonNode?> UpcomingAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.upcoming", input, null, cancellationToken);
+
+    /// <summary>Change one evergreen post's limits (<c>PATCH /publishing/evergreen/{postId}</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("evergreen.update", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>feeds</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class FeedsApi
 {
@@ -695,6 +1771,18 @@ public sealed class FeedsApi
     /// <summary>List the articles a feed has listed (<c>GET /feeds/{id}/articles</c>)</summary>
     public Task<JsonNode?> ArticlesAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("feeds.articles", input, null, cancellationToken);
+
+    /// <summary>Post a feed's newest items now (<c>POST /feeds/{id}/backlog</c>)</summary>
+    public Task<JsonNode?> BacklogAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("feeds.backlog", input, null, cancellationToken);
+
+    /// <summary>Find the feeds a site announces (<c>GET /feeds/discover</c>)</summary>
+    public Task<JsonNode?> DiscoverAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("feeds.discover", input, null, cancellationToken);
+
+    /// <summary>Create feeds from an OPML file (<c>POST /feeds/opml</c>)</summary>
+    public Task<JsonNode?> ImportOpmlAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("feeds.importOpml", input, null, cancellationToken);
 
     /// <summary>List feeds (<c>GET /feeds</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -708,13 +1796,89 @@ public sealed class FeedsApi
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("feeds.remove", input, null, cancellationToken);
 
+    /// <summary>Forget articles a feed listed (<c>POST /feeds/{id}/articles/remove</c>)</summary>
+    public Task<JsonNode?> RemoveArticlesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("feeds.removeArticles", input, null, cancellationToken);
+
     /// <summary>Create or update a feed that turns new items into posts (<c>POST /feeds</c>)</summary>
     public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("feeds.save", input, null, cancellationToken);
 
+    /// <summary>Turn picked articles into posts or list items (<c>POST /feeds/{id}/articles/schedule</c>)</summary>
+    public Task<JsonNode?> ScheduleArticlesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("feeds.scheduleArticles", input, null, cancellationToken);
+
     /// <summary>Read a feed now (<c>POST /feeds/{id}/sync</c>)</summary>
     public Task<JsonNode?> SyncAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("feeds.sync", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>flags</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class FlagsApi
+{
+    private readonly IndravaClient _client;
+
+    internal FlagsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get the feature flags on for this workspace (<c>GET /me/flags</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("flags.get", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>ga</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class GaApi
+{
+    private readonly IndravaClient _client;
+
+    internal GaApi(IndravaClient client) => _client = client;
+
+    /// <summary>Disconnect Google Analytics (<c>DELETE /settings/google-analytics</c>)</summary>
+    public Task<JsonNode?> DisconnectAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ga.disconnect", input, null, cancellationToken);
+
+    /// <summary>List the Google Analytics properties the connected account can read (<c>GET /settings/google-analytics/properties</c>)</summary>
+    public Task<JsonNode?> PropertiesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ga.properties", input, null, cancellationToken);
+
+    /// <summary>Pick the Google Analytics property reports read (<c>PUT /settings/google-analytics/property</c>)</summary>
+    public Task<JsonNode?> SelectAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ga.select", input, null, cancellationToken);
+
+    /// <summary>Whether Google Analytics is connected, and to which property (<c>GET /analytics/google-analytics</c>)</summary>
+    public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ga.status", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>handoff</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class HandoffApi
+{
+    private readonly IndravaClient _client;
+
+    internal HandoffApi(IndravaClient client) => _client = client;
+
+    /// <summary>List Reminder channels and who is asked to post (<c>GET /channels/reminders</c>)</summary>
+    public Task<JsonNode?> ChannelsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("handoff.channels", input, null, cancellationToken);
+
+    /// <summary>Set who is asked to post for a Reminder channel (<c>PUT /channels/reminders/{channelId}</c>)</summary>
+    public Task<JsonNode?> SetRecipientsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("handoff.setRecipients", input, null, cancellationToken);
+
+    /// <summary>Where a post's Reminder hand-offs stand (<c>GET /posts/{postId}/reminders</c>)</summary>
+    public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("handoff.status", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>home</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class HomeApi
+{
+    private readonly IndravaClient _client;
+
+    internal HomeApi(IndravaClient client) => _client = client;
+
+    /// <summary>Count the workspace's members and open invitations (<c>GET /members/count</c>)</summary>
+    public Task<JsonNode?> TeamAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("home.team", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>ideas</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -728,9 +1892,33 @@ public sealed class IdeasApi
     public Task<JsonNode?> CreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ideas.create", input, null, cancellationToken);
 
+    /// <summary>Delete an idea group (<c>DELETE /ideas/groups/{id}</c>)</summary>
+    public Task<JsonNode?> GroupRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.groupRemove", input, null, cancellationToken);
+
+    /// <summary>Create or rename an idea group (<c>POST /ideas/groups</c>)</summary>
+    public Task<JsonNode?> GroupSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.groupSave", input, null, cancellationToken);
+
+    /// <summary>List idea groups (<c>GET /ideas/groups</c>)</summary>
+    public Task<JsonNode?> GroupsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.groups", input, null, cancellationToken);
+
     /// <summary>List the ideas library (<c>GET /ideas</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("ideas.list", input, null, cancellationToken);
+
+    /// <summary>Delete an idea (<c>DELETE /ideas/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.remove", input, null, cancellationToken);
+
+    /// <summary>Change an idea (<c>PATCH /ideas/{id}</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.update", input, null, cancellationToken);
+
+    /// <summary>Mark an idea used or unused (<c>POST /ideas/{id}/use</c>)</summary>
+    public Task<JsonNode?> UseAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ideas.use", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>inbox</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -748,6 +1936,18 @@ public sealed class InboxApi
     public Task<JsonNode?> AssignAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.assign", input, null, cancellationToken);
 
+    /// <summary>Assign many conversations (<c>POST /inbox/assign/batch</c>)</summary>
+    public Task<JsonNode?> AssignManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.assignMany", input, null, cancellationToken);
+
+    /// <summary>The channels the inbox reads (<c>GET /inbox/channels</c>)</summary>
+    public Task<JsonNode?> ChannelsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.channels", input, null, cancellationToken);
+
+    /// <summary>Ids of the conversations under one of our posts (<c>GET /inbox/posts/{postId}/ids</c>)</summary>
+    public Task<JsonNode?> IdsUnderPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.idsUnderPost", input, null, cancellationToken);
+
     /// <summary>Put a label on conversations, or take it off (<c>POST /inbox/labels/apply</c>)</summary>
     public Task<JsonNode?> LabelManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.labelMany", input, null, cancellationToken);
@@ -755,6 +1955,18 @@ public sealed class InboxApi
     /// <summary>List the inbox labels, with how many conversations each holds (<c>GET /inbox/labels</c>)</summary>
     public Task<JsonNode?> LabelsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.labels.list", input, null, cancellationToken);
+
+    /// <summary>Delete a label (<c>DELETE /inbox/labels/{id}</c>)</summary>
+    public Task<JsonNode?> LabelsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.labels.remove", input, null, cancellationToken);
+
+    /// <summary>Create a label, or with `id` change one (<c>POST /inbox/labels</c>)</summary>
+    public Task<JsonNode?> LabelsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.labels.save", input, null, cancellationToken);
+
+    /// <summary>Conversations labelled since a date, per label (<c>GET /inbox/labels/volume</c>)</summary>
+    public Task<JsonNode?> LabelsVolumeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.labels.volume", input, null, cancellationToken);
 
     /// <summary>List inbox conversations, latest activity first (<c>GET /inbox</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -764,6 +1976,18 @@ public sealed class InboxApi
     public Task<JsonNode?> ModerateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.moderate", input, null, cancellationToken);
 
+    /// <summary>Add an internal note to a conversation (<c>POST /inbox/{conversationId}/notes</c>)</summary>
+    public Task<JsonNode?> NotesAddAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.notes.add", input, null, cancellationToken);
+
+    /// <summary>Delete an internal note (<c>DELETE /inbox/notes/{id}</c>)</summary>
+    public Task<JsonNode?> NotesRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.notes.remove", input, null, cancellationToken);
+
+    /// <summary>Our published posts that have conversations (<c>GET /inbox/posts</c>)</summary>
+    public Task<JsonNode?> PostsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.posts", input, null, cancellationToken);
+
     /// <summary>Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review (<c>POST /inbox/{id}/reply</c>)</summary>
     public Task<JsonNode?> ReplyAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.reply", input, null, cancellationToken);
@@ -772,13 +1996,45 @@ public sealed class InboxApi
     public Task<JsonNode?> ReviewsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.reviews", input, null, cancellationToken);
 
+    /// <summary>Bookmark or unbookmark conversations (<c>POST /inbox/bookmarks</c>)</summary>
+    public Task<JsonNode?> SaveManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.saveMany", input, null, cancellationToken);
+
+    /// <summary>A saved reply filled for a conversation (<c>GET /inbox/saved-replies/{id}/fill</c>)</summary>
+    public Task<JsonNode?> SavedRepliesFillAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.savedReplies.fill", input, null, cancellationToken);
+
     /// <summary>List the workspace's saved replies (<c>GET /inbox/saved-replies</c>)</summary>
     public Task<JsonNode?> SavedRepliesListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.savedReplies.list", input, null, cancellationToken);
 
+    /// <summary>Delete a saved reply (<c>DELETE /inbox/saved-replies/{id}</c>)</summary>
+    public Task<JsonNode?> SavedRepliesRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.savedReplies.remove", input, null, cancellationToken);
+
+    /// <summary>Create a saved reply, or with `id` change one (<c>POST /inbox/saved-replies</c>)</summary>
+    public Task<JsonNode?> SavedRepliesSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.savedReplies.save", input, null, cancellationToken);
+
+    /// <summary>Open or change a conversation's case (<c>PATCH /inbox/{id}/case</c>)</summary>
+    public Task<JsonNode?> SetCaseAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.setCase", input, null, cancellationToken);
+
+    /// <summary>Mark conversations read or unread (<c>POST /inbox/read</c>)</summary>
+    public Task<JsonNode?> SetReadAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.setRead", input, null, cancellationToken);
+
     /// <summary>Mark conversations done, reopen them, or snooze them until a time (<c>POST /inbox/state</c>)</summary>
     public Task<JsonNode?> SetStateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inbox.setState", input, null, cancellationToken);
+
+    /// <summary>Mark many conversations done, open or snoozed (<c>POST /inbox/state/batch</c>)</summary>
+    public Task<JsonNode?> SetStateManyAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.setStateMany", input, null, cancellationToken);
+
+    /// <summary>Draft a reply to a conversation with AI (<c>POST /inbox/{id}/draft</c>)</summary>
+    public Task<JsonNode?> SuggestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inbox.suggest", input, null, cancellationToken);
 
     /// <summary>One conversation with its messages (<c>GET /inbox/{id}</c>)</summary>
     public Task<JsonNode?> ThreadAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -792,9 +2048,89 @@ public sealed class InboxIntelApi
 
     internal InboxIntelApi(IndravaClient client) => _client = client;
 
+    /// <summary>What the AI answered or handed over on its own (<c>GET /inbox/auto-log</c>)</summary>
+    public Task<JsonNode?> AutoLogAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.autoLog", input, null, cancellationToken);
+
+    /// <summary>The inbox's last day in numbers (<c>GET /inbox/briefing</c>)</summary>
+    public Task<JsonNode?> BriefingAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.briefing", input, null, cancellationToken);
+
+    /// <summary>Rework a typed reply with AI (<c>POST /inbox/{id}/draft/edit</c>)</summary>
+    public Task<JsonNode?> EditDraftAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.editDraft", input, null, cancellationToken);
+
+    /// <summary>Business hours, per channel (<c>GET /settings/inbox/hours</c>)</summary>
+    public Task<JsonNode?> HoursListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.hours.list", input, null, cancellationToken);
+
+    /// <summary>Remove a channel's business hours (<c>DELETE /settings/inbox/hours/{channelId}</c>)</summary>
+    public Task<JsonNode?> HoursRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.hours.remove", input, null, cancellationToken);
+
+    /// <summary>Set a channel's business hours (<c>PUT /settings/inbox/hours/{channelId}</c>)</summary>
+    public Task<JsonNode?> HoursSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.hours.save", input, null, cancellationToken);
+
+    /// <summary>What is known about a conversation (<c>GET /inbox/{id}/insights</c>)</summary>
+    public Task<JsonNode?> InsightsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.insights", input, null, cancellationToken);
+
+    /// <summary>Inbox routing rules, in order (<c>GET /settings/inbox/routing</c>)</summary>
+    public Task<JsonNode?> RoutingListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.routing.list", input, null, cancellationToken);
+
+    /// <summary>Replace the inbox routing rules (<c>PUT /settings/inbox/routing</c>)</summary>
+    public Task<JsonNode?> RoutingSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.routing.save", input, null, cancellationToken);
+
+    /// <summary>Correct the reading of a message (<c>PATCH /inbox/{id}/messages/{messageId}/signal</c>)</summary>
+    public Task<JsonNode?> SetSignalAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.setSignal", input, null, cancellationToken);
+
+    /// <summary>The inbox's settings (<c>GET /settings/inbox</c>)</summary>
+    public Task<JsonNode?> SettingsGetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.settings.get", input, null, cancellationToken);
+
+    /// <summary>Change the inbox's settings (<c>PUT /settings/inbox</c>)</summary>
+    public Task<JsonNode?> SettingsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.settings.save", input, null, cancellationToken);
+
     /// <summary>Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score (<c>GET /analytics/inbox</c>)</summary>
     public Task<JsonNode?> StatsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("inboxIntel.stats", input, null, cancellationToken);
+
+    /// <summary>Inbox numbers as CSV (<c>GET /inbox/stats/csv</c>)</summary>
+    public Task<JsonNode?> StatsCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.statsCsv", input, null, cancellationToken);
+
+    /// <summary>Suggest a reply in the workspace's voice, from its knowledge base (<c>POST /inbox/{id}/suggest</c>)</summary>
+    public Task<JsonNode?> SuggestAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.suggest", input, null, cancellationToken);
+
+    /// <summary>Summarise a long conversation (<c>POST /inbox/{id}/summary</c>)</summary>
+    public Task<JsonNode?> SummaryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.summary", input, null, cancellationToken);
+
+    /// <summary>Inbox teams and their members (<c>GET /settings/inbox/teams</c>)</summary>
+    public Task<JsonNode?> TeamsListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.teams.list", input, null, cancellationToken);
+
+    /// <summary>Delete an inbox team (<c>DELETE /settings/inbox/teams/{id}</c>)</summary>
+    public Task<JsonNode?> TeamsRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.teams.remove", input, null, cancellationToken);
+
+    /// <summary>Create a team, or with `id` change one (<c>POST /settings/inbox/teams</c>)</summary>
+    public Task<JsonNode?> TeamsSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.teams.save", input, null, cancellationToken);
+
+    /// <summary>Group a period's comments into topics (<c>POST /inbox/themes</c>)</summary>
+    public Task<JsonNode?> ThemesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.themes", input, null, cancellationToken);
+
+    /// <summary>Translate one incoming message (<c>POST /inbox/{id}/messages/{messageId}/translate</c>)</summary>
+    public Task<JsonNode?> TranslateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("inboxIntel.translate", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>info</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -811,6 +2147,54 @@ public sealed class InfoApi
     /// <summary>The latest numbers of one post, per channel (<c>GET /analytics/posts/{id}</c>)</summary>
     public Task<JsonNode?> PostAnalyticsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("info.postAnalytics", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>knowledge</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class KnowledgeApi
+{
+    private readonly IndravaClient _client;
+
+    internal KnowledgeApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add a question and answer (<c>POST /settings/knowledge/faqs</c>)</summary>
+    public Task<JsonNode?> AddFaqAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.addFaq", input, null, cancellationToken);
+
+    /// <summary>Add a TXT, MD or DOCX file (<c>POST /settings/knowledge/files</c>)</summary>
+    public Task<JsonNode?> AddFileAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.addFile", input, null, cancellationToken);
+
+    /// <summary>Add a guidance or escalation rule (<c>POST /settings/knowledge/rules</c>)</summary>
+    public Task<JsonNode?> AddRuleAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.addRule", input, null, cancellationToken);
+
+    /// <summary>Add a web page, read now and every week (<c>POST /settings/knowledge/sites</c>)</summary>
+    public Task<JsonNode?> AddSiteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.addSite", input, null, cancellationToken);
+
+    /// <summary>Try the knowledge base on a question (<c>GET /settings/knowledge/ask</c>)</summary>
+    public Task<JsonNode?> AskAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.ask", input, null, cancellationToken);
+
+    /// <summary>Get one knowledge entry with its text (<c>GET /settings/knowledge/{id}</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.get", input, null, cancellationToken);
+
+    /// <summary>List the AI knowledge base (<c>GET /settings/knowledge</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.list", input, null, cancellationToken);
+
+    /// <summary>Read a website entry again (<c>POST /settings/knowledge/{id}/refresh</c>)</summary>
+    public Task<JsonNode?> RefreshAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.refresh", input, null, cancellationToken);
+
+    /// <summary>Delete a knowledge entry (<c>DELETE /settings/knowledge/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.remove", input, null, cancellationToken);
+
+    /// <summary>Rewrite a question or rule (<c>PATCH /settings/knowledge/{id}</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("knowledge.update", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>limits</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -832,6 +2216,14 @@ public sealed class LinksApi
 
     internal LinksApi(IndravaClient client) => _client = client;
 
+    /// <summary>Claim a custom short-link domain (<c>POST /links/domains</c>)</summary>
+    public Task<JsonNode?> AddDomainAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.addDomain", input, null, cancellationToken);
+
+    /// <summary>Connect a shortener account (<c>POST /links/shorteners</c>)</summary>
+    public Task<JsonNode?> ConnectShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.connectShortener", input, null, cancellationToken);
+
     /// <summary>Create a short link that is not tied to a post (<c>POST /links</c>)</summary>
     public Task<JsonNode?> CreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.create", input, null, cancellationToken);
@@ -844,9 +2236,181 @@ public sealed class LinksApi
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.remove", input, null, cancellationToken);
 
+    /// <summary>Remove a custom short-link domain or its claim (<c>DELETE /links/domains/{host}</c>)</summary>
+    public Task<JsonNode?> RemoveDomainAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.removeDomain", input, null, cancellationToken);
+
+    /// <summary>Disconnect a shortener (<c>DELETE /links/shorteners/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.removeShortener", input, null, cancellationToken);
+
+    /// <summary>Choose the shortener one channel's links go through (<c>PUT /links/channels/{channelId}/shortener</c>)</summary>
+    public Task<JsonNode?> SetChannelShortenerAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.setChannelShortener", input, null, cancellationToken);
+
+    /// <summary>Set or clear one channel's UTM template (<c>PUT /links/channels/{channelId}/utm</c>)</summary>
+    public Task<JsonNode?> SetChannelUtmAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.setChannelUtm", input, null, cancellationToken);
+
+    /// <summary>Link settings: shortening, UTM templates, shorteners and custom domains (<c>GET /links/settings</c>)</summary>
+    public Task<JsonNode?> SettingsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.settings", input, null, cancellationToken);
+
+    /// <summary>List the branded domains a shortener token can use (<c>POST /links/shorteners/domains</c>)</summary>
+    public Task<JsonNode?> ShortenerDomainsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.shortenerDomains", input, null, cancellationToken);
+
+    /// <summary>List connected shorteners (Bitly, Rebrandly, Dub, Short.io) (<c>GET /links/shorteners</c>)</summary>
+    public Task<JsonNode?> ShortenersAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.shorteners", input, null, cancellationToken);
+
     /// <summary>Clicks per day and referrer, for one link or all of them (<c>GET /links/stats</c>)</summary>
     public Task<JsonNode?> StatsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("links.stats", input, null, cancellationToken);
+
+    /// <summary>Change the workspace's link settings (<c>PATCH /links/settings</c>)</summary>
+    public Task<JsonNode?> UpdateSettingsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.updateSettings", input, null, cancellationToken);
+
+    /// <summary>Verify a claimed domain by its DNS records (<c>POST /links/domains/{host}/verify</c>)</summary>
+    public Task<JsonNode?> VerifyDomainAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("links.verifyDomain", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>listening</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ListeningApi
+{
+    private readonly IndravaClient _client;
+
+    internal ListeningApi(IndravaClient client) => _client = client;
+
+    /// <summary>Reply to, like or repost a hit (<c>POST /listening/hits/{id}/act</c>)</summary>
+    public Task<JsonNode?> ActHitAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.actHit", input, null, cancellationToken);
+
+    /// <summary>Reply to, like, repost or skip a watched post (<c>POST /listening/feed/{id}/act</c>)</summary>
+    public Task<JsonNode?> ActPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.actPost", input, null, cancellationToken);
+
+    /// <summary>Add an account to a watch list (<c>POST /listening/lists/{listId}/accounts</c>)</summary>
+    public Task<JsonNode?> AddAccountAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.addAccount", input, null, cancellationToken);
+
+    /// <summary>Draft a reply to a hit (<c>POST /listening/hits/{id}/draft</c>)</summary>
+    public Task<JsonNode?> DraftHitAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.draftHit", input, null, cancellationToken);
+
+    /// <summary>Draft a reply to a watched post (<c>POST /listening/feed/{id}/draft</c>)</summary>
+    public Task<JsonNode?> DraftPostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.draftPost", input, null, cancellationToken);
+
+    /// <summary>The engagement feed (<c>GET /listening/feed</c>)</summary>
+    public Task<JsonNode?> FeedAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.feed", input, null, cancellationToken);
+
+    /// <summary>Move a hit to the inbox (<c>POST /listening/hits/{id}/inbox</c>)</summary>
+    public Task<JsonNode?> HitToInboxAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.hitToInbox", input, null, cancellationToken);
+
+    /// <summary>List listening hits (<c>GET /listening/hits</c>)</summary>
+    public Task<JsonNode?> HitsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.hits", input, null, cancellationToken);
+
+    /// <summary>List watch lists (<c>GET /listening/lists</c>)</summary>
+    public Task<JsonNode?> ListsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.lists", input, null, cancellationToken);
+
+    /// <summary>List the networks listening can search (<c>GET /listening/networks</c>)</summary>
+    public Task<JsonNode?> NetworksAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.networks", input, null, cancellationToken);
+
+    /// <summary>List saved listening searches (<c>GET /listening/queries</c>)</summary>
+    public Task<JsonNode?> QueriesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.queries", input, null, cancellationToken);
+
+    /// <summary>Refresh the engagement feed (<c>POST /listening/feed/refresh</c>)</summary>
+    public Task<JsonNode?> RefreshFeedAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.refreshFeed", input, null, cancellationToken);
+
+    /// <summary>Remove an account from its watch list (<c>DELETE /listening/accounts/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAccountAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.removeAccount", input, null, cancellationToken);
+
+    /// <summary>Delete a watch list (<c>DELETE /listening/lists/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.removeList", input, null, cancellationToken);
+
+    /// <summary>Delete a saved search (<c>DELETE /listening/queries/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveQueryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.removeQuery", input, null, cancellationToken);
+
+    /// <summary>Run a saved search now (<c>POST /listening/queries/{id}/run</c>)</summary>
+    public Task<JsonNode?> RunQueryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.runQuery", input, null, cancellationToken);
+
+    /// <summary>Create or update a watch list (<c>POST /listening/lists</c>)</summary>
+    public Task<JsonNode?> SaveListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.saveList", input, null, cancellationToken);
+
+    /// <summary>Create or update a saved listening search (<c>POST /listening/queries</c>)</summary>
+    public Task<JsonNode?> SaveQueryAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.saveQuery", input, null, cancellationToken);
+
+    /// <summary>Mark a watched account as key (<c>PATCH /listening/accounts/{id}</c>)</summary>
+    public Task<JsonNode?> SetAccountAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.setAccount", input, null, cancellationToken);
+
+    /// <summary>Set the state of hits (<c>POST /listening/hits/state</c>)</summary>
+    public Task<JsonNode?> SetHitStateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.setHitState", input, null, cancellationToken);
+
+    /// <summary>Mention volume per day (<c>GET /listening/volume</c>)</summary>
+    public Task<JsonNode?> VolumeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("listening.volume", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>lists</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ListsApi
+{
+    private readonly IndravaClient _client;
+
+    internal ListsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add posts to a content list (<c>POST /publishing/lists/{id}/items</c>)</summary>
+    public Task<JsonNode?> AddItemsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.addItems", input, null, cancellationToken);
+
+    /// <summary>Export a content list as CSV (<c>GET /publishing/lists/{id}/export</c>)</summary>
+    public Task<JsonNode?> ExportCsvAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.exportCsv", input, null, cancellationToken);
+
+    /// <summary>List a content list's items (<c>GET /publishing/lists/{id}/items</c>)</summary>
+    public Task<JsonNode?> ItemsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.items", input, null, cancellationToken);
+
+    /// <summary>List content lists (<c>GET /publishing/lists</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.list", input, null, cancellationToken);
+
+    /// <summary>Delete a content list and its items (<c>DELETE /publishing/lists/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.remove", input, null, cancellationToken);
+
+    /// <summary>Delete one item of a content list (<c>DELETE /publishing/lists/items/{itemId}</c>)</summary>
+    public Task<JsonNode?> RemoveItemAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.removeItem", input, null, cancellationToken);
+
+    /// <summary>Reorder a content list (<c>PUT /publishing/lists/{id}/order</c>)</summary>
+    public Task<JsonNode?> ReorderAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.reorder", input, null, cancellationToken);
+
+    /// <summary>Create or update a content list (<c>POST /publishing/lists</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.save", input, null, cancellationToken);
+
+    /// <summary>Change one item of a content list (<c>PATCH /publishing/lists/items/{itemId}</c>)</summary>
+    public Task<JsonNode?> UpdateItemAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("lists.updateItem", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>lookup</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -887,6 +2451,10 @@ public sealed class MediaApi
     /// <summary>Rename a file or set its alt text (<c>PATCH /media/{id}</c>)</summary>
     public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("media.update", input, null, cancellationToken);
+
+    /// <summary>Storage used and allowed (<c>GET /media/storage</c>)</summary>
+    public Task<JsonNode?> UsageAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("media.usage", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>mediaJobs</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -895,6 +2463,10 @@ public sealed class MediaJobsApi
     private readonly IndravaClient _client;
 
     internal MediaJobsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Files with work under way or failed (<c>GET /media/processing</c>)</summary>
+    public Task<JsonNode?> ActiveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaJobs.active", input, null, cancellationToken);
 
     /// <summary>Convert a file to fit a platform's media limits (<c>POST /media/{id}/adjust</c>)</summary>
     public Task<JsonNode?> AdjustAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -920,6 +2492,10 @@ public sealed class MediaJobsApi
     public Task<JsonNode?> JobAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("mediaJobs.job", input, null, cancellationToken);
 
+    /// <summary>List the newest editing jobs (<c>GET /media/jobs</c>)</summary>
+    public Task<JsonNode?> JobsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaJobs.jobs", input, null, cancellationToken);
+
     /// <summary>Choose a video's preview picture (<c>POST /media/{id}/thumbnail</c>)</summary>
     public Task<JsonNode?> SetThumbnailAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("mediaJobs.setThumbnail", input, null, cancellationToken);
@@ -944,9 +2520,17 @@ public sealed class MediaOrganiseApi
     public Task<JsonNode?> FilesMoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("mediaOrganise.files.move", input, null, cancellationToken);
 
+    /// <summary>Star a file, or set its note, caption, credit, source or expiry (<c>PATCH /media/{id}/meta</c>)</summary>
+    public Task<JsonNode?> FilesSetMetaAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaOrganise.files.setMeta", input, null, cancellationToken);
+
     /// <summary>List what uses a media file (<c>GET /media/{id}/usage</c>)</summary>
     public Task<JsonNode?> FilesUsedByAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("mediaOrganise.files.usedBy", input, null, cancellationToken);
+
+    /// <summary>Copy a folder to another client (<c>POST /media/folders/{id}/clone</c>)</summary>
+    public Task<JsonNode?> FoldersCloneAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaOrganise.folders.clone", input, null, cancellationToken);
 
     /// <summary>Create a media folder (<c>POST /media/folders</c>)</summary>
     public Task<JsonNode?> FoldersCreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -981,12 +2565,36 @@ public sealed class MediaOrganiseApi
         _client.CallAsync("mediaOrganise.labels.save", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>mediaSubmit</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class MediaSubmitApi
+{
+    private readonly IndravaClient _client;
+
+    internal MediaSubmitApi(IndravaClient client) => _client = client;
+
+    /// <summary>Make an upload link for contributors (<c>POST /media/submit-links</c>)</summary>
+    public Task<JsonNode?> CreateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaSubmit.create", input, null, cancellationToken);
+
+    /// <summary>List upload links for contributors (<c>GET /media/submit-links</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaSubmit.list", input, null, cancellationToken);
+
+    /// <summary>Switch off an upload link (<c>DELETE /media/submit-links/{id}</c>)</summary>
+    public Task<JsonNode?> RevokeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("mediaSubmit.revoke", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>members</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class MembersApi
 {
     private readonly IndravaClient _client;
 
     internal MembersApi(IndravaClient client) => _client = client;
+
+    /// <summary>Short handles for members without a name (<c>GET /members/handles</c>)</summary>
+    public Task<JsonNode?> HandlesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("members.handles", input, null, cancellationToken);
 
     /// <summary>List the workspace's members (<c>GET /members</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -1020,9 +2628,29 @@ public sealed class NotificationsApi
     public Task<JsonNode?> FeedAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("notifications.feed", input, null, cancellationToken);
 
+    /// <summary>Get the caller's email alerts (<c>GET /notifications/alerts</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("notifications.get", input, null, cancellationToken);
+
     /// <summary>Mark every notification as read (<c>POST /notifications/read</c>)</summary>
     public Task<JsonNode?> MarkReadAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("notifications.markRead", input, null, cancellationToken);
+
+    /// <summary>Get the caller's notification matrix (<c>GET /notifications/matrix</c>)</summary>
+    public Task<JsonNode?> MatrixAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("notifications.matrix", input, null, cancellationToken);
+
+    /// <summary>Switch one email alert for the caller (<c>PUT /notifications/alerts/{kind}</c>)</summary>
+    public Task<JsonNode?> SetAlertAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("notifications.setAlert", input, null, cancellationToken);
+
+    /// <summary>Set one row of the caller's notification matrix (<c>PUT /notifications/matrix/{kind}</c>)</summary>
+    public Task<JsonNode?> SetRouteAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("notifications.setRoute", input, null, cancellationToken);
+
+    /// <summary>Count the caller's unread notifications (<c>GET /notifications/unread</c>)</summary>
+    public Task<JsonNode?> UnreadAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("notifications.unread", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>pause</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1043,6 +2671,58 @@ public sealed class PauseApi
     /// <summary>Resume publishing, and say what happens to posts whose time passed (<c>POST /publishing/resume</c>)</summary>
     public Task<JsonNode?> ResumeAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("pause.resume", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>planning</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class PlanningApi
+{
+    private readonly IndravaClient _client;
+
+    internal PlanningApi(IndravaClient client) => _client = client;
+
+    /// <summary>Subscribe to an external calendar (iCal) (<c>POST /publishing/calendars</c>)</summary>
+    public Task<JsonNode?> CalendarAddAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.calendarAdd", input, null, cancellationToken);
+
+    /// <summary>Fetch a calendar again now (<c>POST /publishing/calendars/{id}/refresh</c>)</summary>
+    public Task<JsonNode?> CalendarRefreshAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.calendarRefresh", input, null, cancellationToken);
+
+    /// <summary>Unsubscribe from a calendar (<c>DELETE /publishing/calendars/{id}</c>)</summary>
+    public Task<JsonNode?> CalendarRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.calendarRemove", input, null, cancellationToken);
+
+    /// <summary>Rename, recolour or hide a calendar (<c>PATCH /publishing/calendars/{id}</c>)</summary>
+    public Task<JsonNode?> CalendarUpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.calendarUpdate", input, null, cancellationToken);
+
+    /// <summary>List subscribed external calendars (<c>GET /publishing/calendars</c>)</summary>
+    public Task<JsonNode?> CalendarsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.calendars", input, null, cancellationToken);
+
+    /// <summary>Calendar events besides posts (<c>GET /publishing/calendar</c>)</summary>
+    public Task<JsonNode?> EventsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.events", input, null, cancellationToken);
+
+    /// <summary>Holiday countries shown on the calendar (<c>GET /publishing/holidays</c>)</summary>
+    public Task<JsonNode?> HolidaysAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.holidays", input, null, cancellationToken);
+
+    /// <summary>Choose holiday countries (<c>PUT /publishing/holidays</c>)</summary>
+    public Task<JsonNode?> HolidaysSetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.holidaysSet", input, null, cancellationToken);
+
+    /// <summary>Which media files posts already use (<c>GET /media/used</c>)</summary>
+    public Task<JsonNode?> MediaUsedAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.mediaUsed", input, null, cancellationToken);
+
+    /// <summary>Delete a calendar note (<c>DELETE /publishing/notes/{id}</c>)</summary>
+    public Task<JsonNode?> NoteRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.noteRemove", input, null, cancellationToken);
+
+    /// <summary>Create or update a calendar note (<c>POST /publishing/notes</c>)</summary>
+    public Task<JsonNode?> NoteSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("planning.noteSave", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>postHistory</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1093,6 +2773,18 @@ public sealed class PostNotesApi
         _client.CallAsync("postNotes.save", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>postRepost</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class PostRepostApi
+{
+    private readonly IndravaClient _client;
+
+    internal PostRepostApi(IndravaClient client) => _client = client;
+
+    /// <summary>Post a published Instagram reel again with a new cover (<c>POST /posts/{id}/targets/{targetId}/repost</c>)</summary>
+    public Task<JsonNode?> RepostAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("postRepost.repost", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>postRules</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class PostRulesApi
 {
@@ -1103,6 +2795,18 @@ public sealed class PostRulesApi
     /// <summary>Get the workspace's post rules and custom fields (<c>GET /posts/rules</c>)</summary>
     public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("postRules.get", input, null, cancellationToken);
+
+    /// <summary>Delete a custom post field (<c>DELETE /settings/post-fields/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveFieldAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("postRules.removeField", input, null, cancellationToken);
+
+    /// <summary>Set the workspace's post rules (<c>PUT /settings/post-rules</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("postRules.save", input, null, cancellationToken);
+
+    /// <summary>Create or update a custom post field (<c>POST /settings/post-fields</c>)</summary>
+    public Task<JsonNode?> SaveFieldAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("postRules.saveField", input, null, cancellationToken);
 
     /// <summary>Set the custom fields of a post (<c>PUT /posts/{postId}/fields</c>)</summary>
     public Task<JsonNode?> SetValuesAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -1131,6 +2835,10 @@ public sealed class PostTagsApi
     /// <summary>Add a tag to many posts, whatever their status (<c>POST /tags/{tagId}/posts</c>)</summary>
     public Task<JsonNode?> AddAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("postTags.add", input, null, cancellationToken);
+
+    /// <summary>Take a tag off many posts, whatever their status (<c>POST /tags/{tagId}/posts/remove</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("postTags.remove", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>posts</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1139,6 +2847,10 @@ public sealed class PostsApi
     private readonly IndravaClient _client;
 
     internal PostsApi(IndravaClient client) => _client = client;
+
+    /// <summary>The publish attempts of one channel of a post (<c>GET /posts/{id}/targets/{targetId}/attempts</c>)</summary>
+    public Task<JsonNode?> AttemptsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("posts.attempts", input, null, cancellationToken);
 
     /// <summary>Create or update up to 100 posts in one call (<c>POST /posts/bulk</c>)</summary>
     public Task<JsonNode?> BulkAsync(object? input = null, CancellationToken cancellationToken = default) =>
@@ -1168,6 +2880,10 @@ public sealed class PostsApi
     public Task<JsonNode?> PatchAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("posts.patch", input, null, cancellationToken);
 
+    /// <summary>How each channel will show a post (<c>GET /posts/{id}/preview</c>)</summary>
+    public Task<JsonNode?> PreviewAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("posts.preview", input, null, cancellationToken);
+
     /// <summary>Move a post to the trash, or remove it from some of its channels (<c>DELETE /posts/{id}</c>)</summary>
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("posts.remove", input, null, cancellationToken);
@@ -1191,6 +2907,30 @@ public sealed class PostsApi
     /// <summary>Check a post against each channel's rules without saving it (<c>POST /posts/validate</c>)</summary>
     public Task<JsonNode?> ValidateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("posts.validate", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>preferences</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class PreferencesApi
+{
+    private readonly IndravaClient _client;
+
+    internal PreferencesApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get the caller's own display and quiet-hour choices (<c>GET /notifications/preferences</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("preferences.get", input, null, cancellationToken);
+
+    /// <summary>Set the caller's own timezone and clock (<c>PUT /notifications/preferences/display</c>)</summary>
+    public Task<JsonNode?> SetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("preferences.set", input, null, cancellationToken);
+
+    /// <summary>Set the caller's interface language (<c>PUT /notifications/preferences/language</c>)</summary>
+    public Task<JsonNode?> SetLanguageAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("preferences.setLanguage", input, null, cancellationToken);
+
+    /// <summary>Set the caller's quiet hours and mail switch (<c>PUT /notifications/preferences/quiet-hours</c>)</summary>
+    public Task<JsonNode?> SetNotifyAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("preferences.setNotify", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>queue</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1243,6 +2983,10 @@ public sealed class QueueApi
     /// <summary>Queue status: goals, streaks and queue length per channel (<c>GET /slots/queue</c>)</summary>
     public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("queue.status", input, null, cancellationToken);
+
+    /// <summary>Time zones of the channels' queues (<c>GET /slots/zones</c>)</summary>
+    public Task<JsonNode?> ZonesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("queue.zones", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>recurring</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1260,6 +3004,10 @@ public sealed class RecurringApi
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("recurring.list", input, null, cancellationToken);
 
+    /// <summary>Preview the next occurrences of each series (<c>GET /posts/series/next</c>)</summary>
+    public Task<JsonNode?> NextAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("recurring.next", input, null, cancellationToken);
+
     /// <summary>Skip the next occurrence, end a series, or delete it (<c>DELETE /posts/series/{id}</c>)</summary>
     public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("recurring.remove", input, null, cancellationToken);
@@ -1276,6 +3024,26 @@ public sealed class ReportsApi
 
     internal ReportsApi(IndravaClient client) => _client = client;
 
+    /// <summary>Get a report's layout as blocks (<c>GET /reports/{id}/blocks</c>)</summary>
+    public Task<JsonNode?> BlocksOfAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.blocksOf", input, null, cancellationToken);
+
+    /// <summary>Make a PPTX or XLSX of a run (<c>POST /reports/runs/{runId}/files</c>)</summary>
+    public Task<JsonNode?> FileMakeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.fileMake", input, null, cancellationToken);
+
+    /// <summary>Delete a generated report file (<c>DELETE /reports/files/{id}</c>)</summary>
+    public Task<JsonNode?> FileRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.fileRemove", input, null, cancellationToken);
+
+    /// <summary>List generated report files (<c>GET /reports/files</c>)</summary>
+    public Task<JsonNode?> FilesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.files", input, null, cancellationToken);
+
+    /// <summary>Draft a report layout from a sentence (<c>POST /reports/layout-from-prompt</c>)</summary>
+    public Task<JsonNode?> FromPromptAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.fromPrompt", input, null, cancellationToken);
+
     /// <summary>Generate a report now (<c>POST /reports/{id}/generate</c>)</summary>
     public Task<JsonNode?> GenerateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("reports.generate", input, null, cancellationToken);
@@ -1284,9 +3052,61 @@ public sealed class ReportsApi
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("reports.list", input, null, cancellationToken);
 
+    /// <summary>Delete a report (<c>DELETE /reports/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.remove", input, null, cancellationToken);
+
+    /// <summary>Withdraw a run's public link (<c>DELETE /reports/runs/{runId}/share</c>)</summary>
+    public Task<JsonNode?> RevokeAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.revoke", input, null, cancellationToken);
+
     /// <summary>List generated reports, newest first (<c>GET /reports/runs</c>)</summary>
     public Task<JsonNode?> RunsAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("reports.runs", input, null, cancellationToken);
+
+    /// <summary>Create or update a report (<c>POST /reports</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.save", input, null, cancellationToken);
+
+    /// <summary>Make a public link to a run (<c>POST /reports/runs/{runId}/share</c>)</summary>
+    public Task<JsonNode?> ShareAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.share", input, null, cancellationToken);
+
+    /// <summary>Draft the takeaways of a report (<c>POST /reports/{id}/summary</c>)</summary>
+    public Task<JsonNode?> SummariseAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.summarise", input, null, cancellationToken);
+
+    /// <summary>Delete a saved template (<c>DELETE /reports/templates/{id}</c>)</summary>
+    public Task<JsonNode?> TemplateRemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.templateRemove", input, null, cancellationToken);
+
+    /// <summary>Save a layout as a template (<c>POST /reports/templates</c>)</summary>
+    public Task<JsonNode?> TemplateSaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.templateSave", input, null, cancellationToken);
+
+    /// <summary>List report templates (<c>GET /reports/templates</c>)</summary>
+    public Task<JsonNode?> TemplatesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.templates", input, null, cancellationToken);
+
+    /// <summary>Mail the report to yourself (<c>POST /reports/{id}/test-send</c>)</summary>
+    public Task<JsonNode?> TestSendAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("reports.testSend", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>research</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ResearchApi
+{
+    private readonly IndravaClient _client;
+
+    internal ResearchApi(IndravaClient client) => _client = client;
+
+    /// <summary>Check how a headline shows in search results (<c>POST /ai/research/headline</c>)</summary>
+    public Task<JsonNode?> HeadlineAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("research.headline", input, null, cancellationToken);
+
+    /// <summary>Research a topic's keywords, questions and hashtags (<c>POST /ai/research/topic</c>)</summary>
+    public Task<JsonNode?> TopicAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("research.topic", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>reviewLinks</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1323,6 +3143,22 @@ public sealed class SetTemplatesApi
     /// <summary>Store or replace the starting content of a channel set (<c>POST /sets/templates</c>)</summary>
     public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("setTemplates.save", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>settings</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class SettingsApi
+{
+    private readonly IndravaClient _client;
+
+    internal SettingsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get the workspace's scheduling settings (<c>GET /settings</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("settings.get", input, null, cancellationToken);
+
+    /// <summary>Change the workspace's scheduling settings (<c>PATCH /settings</c>)</summary>
+    public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("settings.update", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>signatures</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1389,6 +3225,26 @@ public sealed class SnippetsApi
         _client.CallAsync("snippets.save", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>stock</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class StockApi
+{
+    private readonly IndravaClient _client;
+
+    internal StockApi(IndravaClient client) => _client = client;
+
+    /// <summary>Import a stock result into the library (<c>POST /media/stock</c>)</summary>
+    public Task<JsonNode?> AttachAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("stock.attach", input, null, cancellationToken);
+
+    /// <summary>Search stock media (<c>GET /media/stock</c>)</summary>
+    public Task<JsonNode?> SearchAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("stock.search", input, null, cancellationToken);
+
+    /// <summary>List stock media sources (<c>GET /media/stock/sources</c>)</summary>
+    public Task<JsonNode?> SourcesAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("stock.sources", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>tags</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class TagsApi
 {
@@ -1435,6 +3291,26 @@ public sealed class TasksApi
     /// <summary>Change a task, or mark it done (<c>PATCH /posts/tasks/{id}</c>)</summary>
     public Task<JsonNode?> UpdateAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("tasks.update", input, null, cancellationToken);
+
+    /// <summary>What is waiting for the caller (<c>GET /posts/waiting</c>)</summary>
+    public Task<JsonNode?> WaitingAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("tasks.waiting", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>ugc</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class UgcApi
+{
+    private readonly IndravaClient _client;
+
+    internal UgcApi(IndravaClient client) => _client = client;
+
+    /// <summary>Find public Instagram posts to reuse (<c>GET /media/ugc</c>)</summary>
+    public Task<JsonNode?> FindAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ugc.find", input, null, cancellationToken);
+
+    /// <summary>Save a public post's media to the library (<c>POST /media/ugc</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("ugc.save", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>usage</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1444,9 +3320,33 @@ public sealed class UsageApi
 
     internal UsageApi(IndravaClient client) => _client = client;
 
+    /// <summary>The workspace's X credits balance and what one X post costs (<c>GET /usage/credits</c>)</summary>
+    public Task<JsonNode?> CreditsAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("usage.credits", input, null, cancellationToken);
+
     /// <summary>The workspace's plan and what it has used of each limit (<c>GET /usage</c>)</summary>
     public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("usage.get", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>views</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ViewsApi
+{
+    private readonly IndravaClient _client;
+
+    internal ViewsApi(IndravaClient client) => _client = client;
+
+    /// <summary>List saved views (<c>GET /posts/views</c>)</summary>
+    public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("views.list", input, null, cancellationToken);
+
+    /// <summary>Delete a saved view (<c>DELETE /posts/views/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("views.remove", input, null, cancellationToken);
+
+    /// <summary>Create or update a saved view (<c>POST /posts/views</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("views.save", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>watermarks</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1460,9 +3360,21 @@ public sealed class WatermarksApi
     public Task<JsonNode?> ApplyAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("watermarks.apply", input, null, cancellationToken);
 
+    /// <summary>Set which watermark a channel stamps automatically (<c>PUT /settings/watermarks/channels/{channelId}</c>)</summary>
+    public Task<JsonNode?> AssignAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("watermarks.assign", input, null, cancellationToken);
+
     /// <summary>List the saved watermarks (<c>GET /media/watermarks</c>)</summary>
     public Task<JsonNode?> ListAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("watermarks.list", input, null, cancellationToken);
+
+    /// <summary>Delete a watermark (<c>DELETE /settings/watermarks/{id}</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("watermarks.remove", input, null, cancellationToken);
+
+    /// <summary>Create or update a watermark (<c>POST /settings/watermarks</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("watermarks.save", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>webhooks</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -1509,116 +3421,208 @@ public sealed class WebhooksApi
         _client.CallAsync("webhooks.update", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>workspaceDeletion</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class WorkspaceDeletionApi
+{
+    private readonly IndravaClient _client;
+
+    internal WorkspaceDeletionApi(IndravaClient client) => _client = client;
+
+    /// <summary>Whether the workspace is scheduled for deletion (<c>GET /settings/deletion</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("workspaceDeletion.get", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>xCredits</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class XCreditsApi
+{
+    private readonly IndravaClient _client;
+
+    internal XCreditsApi(IndravaClient client) => _client = client;
+
+    /// <summary>X credits: balance, prices and the latest entries (<c>GET /usage/credits/entries</c>)</summary>
+    public Task<JsonNode?> StatusAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("xCredits.status", input, null, cancellationToken);
+}
+
 public sealed partial class IndravaClient
 {
+    public AccessApi Access { get; private set; } = null!;
     public AdvocacyApi Advocacy { get; private set; } = null!;
     public AgentApi Agent { get; private set; } = null!;
     public AiApi Ai { get; private set; } = null!;
     public AiToolsApi AiTools { get; private set; } = null!;
+    public AiWritingApi AiWriting { get; private set; } = null!;
     public AnalyticsApi Analytics { get; private set; } = null!;
     public AnalyticsPrefsApi AnalyticsPrefs { get; private set; } = null!;
     public ApprovalsApi Approvals { get; private set; } = null!;
+    public AuditApi Audit { get; private set; } = null!;
     public AutomationsApi Automations { get; private set; } = null!;
+    public BillingApi Billing { get; private set; } = null!;
     public BioApi Bio { get; private set; } = null!;
+    public BoardApi Board { get; private set; } = null!;
+    public BrandKitApi BrandKit { get; private set; } = null!;
+    public BrandingApi Branding { get; private set; } = null!;
     public BroadcastsApi Broadcasts { get; private set; } = null!;
     public BulkApi Bulk { get; private set; } = null!;
+    public CampaignsApi Campaigns { get; private set; } = null!;
+    public ChannelMoveApi ChannelMove { get; private set; } = null!;
     public ChannelSetsApi ChannelSets { get; private set; } = null!;
     public ChannelsApi Channels { get; private set; } = null!;
     public ClientsApi Clients { get; private set; } = null!;
     public CommentsApi Comments { get; private set; } = null!;
     public CompetitorsApi Competitors { get; private set; } = null!;
+    public ComposeApi Compose { get; private set; } = null!;
+    public ComposePrefsApi ComposePrefs { get; private set; } = null!;
     public ConnectionsApi Connections { get; private set; } = null!;
+    public ContactsApi Contacts { get; private set; } = null!;
     public DesignsApi Designs { get; private set; } = null!;
+    public DestinationsApi Destinations { get; private set; } = null!;
+    public DevelopersApi Developers { get; private set; } = null!;
+    public DripsApi Drips { get; private set; } = null!;
     public EmbedApi Embed { get; private set; } = null!;
+    public EvergreenApi Evergreen { get; private set; } = null!;
     public FeedsApi Feeds { get; private set; } = null!;
+    public FlagsApi Flags { get; private set; } = null!;
+    public GaApi Ga { get; private set; } = null!;
+    public HandoffApi Handoff { get; private set; } = null!;
+    public HomeApi Home { get; private set; } = null!;
     public IdeasApi Ideas { get; private set; } = null!;
     public InboxApi Inbox { get; private set; } = null!;
     public InboxIntelApi InboxIntel { get; private set; } = null!;
     public InfoApi Info { get; private set; } = null!;
+    public KnowledgeApi Knowledge { get; private set; } = null!;
     public LimitsApi Limits { get; private set; } = null!;
     public LinksApi Links { get; private set; } = null!;
+    public ListeningApi Listening { get; private set; } = null!;
+    public ListsApi Lists { get; private set; } = null!;
     public LookupApi Lookup { get; private set; } = null!;
     public MediaApi Media { get; private set; } = null!;
     public MediaJobsApi MediaJobs { get; private set; } = null!;
     public MediaOrganiseApi MediaOrganise { get; private set; } = null!;
+    public MediaSubmitApi MediaSubmit { get; private set; } = null!;
     public MembersApi Members { get; private set; } = null!;
     public MentionsApi Mentions { get; private set; } = null!;
     public NotificationsApi Notifications { get; private set; } = null!;
     public PauseApi Pause { get; private set; } = null!;
+    public PlanningApi Planning { get; private set; } = null!;
     public PostHistoryApi PostHistory { get; private set; } = null!;
     public PostNotesApi PostNotes { get; private set; } = null!;
+    public PostRepostApi PostRepost { get; private set; } = null!;
     public PostRulesApi PostRules { get; private set; } = null!;
     public PostStatsApi PostStats { get; private set; } = null!;
     public PostTagsApi PostTags { get; private set; } = null!;
     public PostsApi Posts { get; private set; } = null!;
+    public PreferencesApi Preferences { get; private set; } = null!;
     public QueueApi Queue { get; private set; } = null!;
     public RecurringApi Recurring { get; private set; } = null!;
     public ReportsApi Reports { get; private set; } = null!;
+    public ResearchApi Research { get; private set; } = null!;
     public ReviewLinksApi ReviewLinks { get; private set; } = null!;
     public SetTemplatesApi SetTemplates { get; private set; } = null!;
+    public SettingsApi Settings { get; private set; } = null!;
     public SignaturesApi Signatures { get; private set; } = null!;
     public SlotsApi Slots { get; private set; } = null!;
     public SnippetsApi Snippets { get; private set; } = null!;
+    public StockApi Stock { get; private set; } = null!;
     public TagsApi Tags { get; private set; } = null!;
     public TasksApi Tasks { get; private set; } = null!;
+    public UgcApi Ugc { get; private set; } = null!;
     public UsageApi Usage { get; private set; } = null!;
+    public ViewsApi Views { get; private set; } = null!;
     public WatermarksApi Watermarks { get; private set; } = null!;
     public WebhooksApi Webhooks { get; private set; } = null!;
+    public WorkspaceDeletionApi WorkspaceDeletion { get; private set; } = null!;
+    public XCreditsApi XCredits { get; private set; } = null!;
 
     private void InitGroups()
     {
+        Access = new AccessApi(this);
         Advocacy = new AdvocacyApi(this);
         Agent = new AgentApi(this);
         Ai = new AiApi(this);
         AiTools = new AiToolsApi(this);
+        AiWriting = new AiWritingApi(this);
         Analytics = new AnalyticsApi(this);
         AnalyticsPrefs = new AnalyticsPrefsApi(this);
         Approvals = new ApprovalsApi(this);
+        Audit = new AuditApi(this);
         Automations = new AutomationsApi(this);
+        Billing = new BillingApi(this);
         Bio = new BioApi(this);
+        Board = new BoardApi(this);
+        BrandKit = new BrandKitApi(this);
+        Branding = new BrandingApi(this);
         Broadcasts = new BroadcastsApi(this);
         Bulk = new BulkApi(this);
+        Campaigns = new CampaignsApi(this);
+        ChannelMove = new ChannelMoveApi(this);
         ChannelSets = new ChannelSetsApi(this);
         Channels = new ChannelsApi(this);
         Clients = new ClientsApi(this);
         Comments = new CommentsApi(this);
         Competitors = new CompetitorsApi(this);
+        Compose = new ComposeApi(this);
+        ComposePrefs = new ComposePrefsApi(this);
         Connections = new ConnectionsApi(this);
+        Contacts = new ContactsApi(this);
         Designs = new DesignsApi(this);
+        Destinations = new DestinationsApi(this);
+        Developers = new DevelopersApi(this);
+        Drips = new DripsApi(this);
         Embed = new EmbedApi(this);
+        Evergreen = new EvergreenApi(this);
         Feeds = new FeedsApi(this);
+        Flags = new FlagsApi(this);
+        Ga = new GaApi(this);
+        Handoff = new HandoffApi(this);
+        Home = new HomeApi(this);
         Ideas = new IdeasApi(this);
         Inbox = new InboxApi(this);
         InboxIntel = new InboxIntelApi(this);
         Info = new InfoApi(this);
+        Knowledge = new KnowledgeApi(this);
         Limits = new LimitsApi(this);
         Links = new LinksApi(this);
+        Listening = new ListeningApi(this);
+        Lists = new ListsApi(this);
         Lookup = new LookupApi(this);
         Media = new MediaApi(this);
         MediaJobs = new MediaJobsApi(this);
         MediaOrganise = new MediaOrganiseApi(this);
+        MediaSubmit = new MediaSubmitApi(this);
         Members = new MembersApi(this);
         Mentions = new MentionsApi(this);
         Notifications = new NotificationsApi(this);
         Pause = new PauseApi(this);
+        Planning = new PlanningApi(this);
         PostHistory = new PostHistoryApi(this);
         PostNotes = new PostNotesApi(this);
+        PostRepost = new PostRepostApi(this);
         PostRules = new PostRulesApi(this);
         PostStats = new PostStatsApi(this);
         PostTags = new PostTagsApi(this);
         Posts = new PostsApi(this);
+        Preferences = new PreferencesApi(this);
         Queue = new QueueApi(this);
         Recurring = new RecurringApi(this);
         Reports = new ReportsApi(this);
+        Research = new ResearchApi(this);
         ReviewLinks = new ReviewLinksApi(this);
         SetTemplates = new SetTemplatesApi(this);
+        Settings = new SettingsApi(this);
         Signatures = new SignaturesApi(this);
         Slots = new SlotsApi(this);
         Snippets = new SnippetsApi(this);
+        Stock = new StockApi(this);
         Tags = new TagsApi(this);
         Tasks = new TasksApi(this);
+        Ugc = new UgcApi(this);
         Usage = new UsageApi(this);
+        Views = new ViewsApi(this);
         Watermarks = new WatermarksApi(this);
         Webhooks = new WebhooksApi(this);
+        WorkspaceDeletion = new WorkspaceDeletionApi(this);
+        XCredits = new XCreditsApi(this);
     }
 }
