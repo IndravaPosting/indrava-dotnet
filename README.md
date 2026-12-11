@@ -53,6 +53,17 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - `client.WaitUntilSettledAsync(postId)` polls a post until it is published, failed, `partial`, or a draft whose async media failed.
 - Your own `HttpClient` (proxy, handler, timeout): `HttpClient` option.
 
+## Channel words
+
+`client.ResolveChannelsAsync(words)` (and `IndravaClient.MatchChannels` for one word) turns the words the CLI's `--channel` takes into channel ids: an id,
+`all` (every channel but partner/broadcast ones), `all+broadcast` (those too), a channel set's name,
+a platform, an `@handle` or a channel name. A word that matches several channels, or none, is an error
+listing them.
+
+It answers only ids. When the words were anything but `all` alone, add `"includeBroadcast": true` to the post you
+create, dry-run or validate with them: the API answers 400 `broadcast_not_confirmed` to a key that
+sends partner broadcast channels by id without it.
+
 ## Webhooks
 
 ```csharp

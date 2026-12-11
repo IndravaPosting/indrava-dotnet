@@ -15,7 +15,7 @@ namespace Indrava;
 /// </summary>
 public sealed partial class IndravaClient
 {
-    public const string Version = "0.2.5";
+    public const string Version = "0.2.6";
 
     private static readonly Regex Placeholder = new(@"\{(\w+)\}", RegexOptions.Compiled);
 
@@ -301,7 +301,8 @@ public sealed partial class IndravaClient
     private static string Text(JsonNode? n, string key) => n?[key] is JsonValue v && v.TryGetValue<string>(out var t) ? t : "";
 
     /// <summary>
-    /// Channel ids for one word as the CLI's <c>--channel</c> takes it: an id, <c>all</c>, a channel set's name
+    /// Channel ids for one word as the CLI's <c>--channel</c> takes it: an id, <c>all</c> (every channel but
+    /// partner/broadcast ones), <c>all+broadcast</c> (those too), a channel set's name
     /// (all its channels), or one channel by platform (<c>instagram</c>), <c>@handle</c> or name. Throws
     /// <see cref="ArgumentException"/> when the word matches several channels (or none), listing them.
     /// </summary>
@@ -342,7 +343,9 @@ public sealed partial class IndravaClient
             : $"\"{word}\" matches {found.Count} channels: {string.Join(", ", found.Select(c => $"{Text(c, "id")} ({Text(c, "provider")} {Text(c, "name")})"))}");
     }
 
-    /// <summary>Channel ids for words as <see cref="MatchChannels"/> takes them, without duplicates.</summary>
+    /// <summary>Channel ids for words as <see cref="MatchChannels"/> takes them, without duplicates.
+    /// Only ids come back: when the words were anything but <c>all</c> alone, add <c>"includeBroadcast": true</c>
+    /// to the post, or the API answers 400 <c>broadcast_not_confirmed</c> for a partner channel.</summary>
     public async Task<IReadOnlyList<string>> ResolveChannelsAsync(IEnumerable<string> words, CancellationToken cancellationToken = default)
     {
         var channels = (await CallAsync("channels.list", new { status = "active" }, null, cancellationToken).ConfigureAwait(false))!.AsArray();
