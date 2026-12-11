@@ -15,7 +15,7 @@ namespace Indrava;
 /// </summary>
 public sealed partial class IndravaClient
 {
-    public const string Version = "0.2.2";
+    public const string Version = "0.2.3";
 
     private static readonly Regex Placeholder = new(@"\{(\w+)\}", RegexOptions.Compiled);
 
@@ -291,6 +291,67 @@ public sealed partial class IndravaClient
             // a draft with a problem: its mediaAsync files could not be fetched
             return Settled.Contains(status) || (status == "draft" && p?["draftProblem"] is not null) ? p : null;
         }, timeout, interval, cancellationToken);
+
+    private static string NoAt(string s) => s.StartsWith('@') ? s[1..] : s;
+
+    private static bool Same(JsonNode? a, string b) =>
+        a is JsonValue v && v.TryGetValue<string>(out var t) && t.Length > 0
+        && string.Equals(NoAt(t), NoAt(b), StringComparison.OrdinalIgnoreCase);
+
+    private static string Text(JsonNode? n, string key) => n?[key] is JsonValue v && v.TryGetValue<string>(out var t) ? t : "";
+
+    /// <summary>
+    /// Channel ids for one word as the CLI's <c>--channel</c> takes it: an id, <c>all</c>, a channel set's name
+    /// (all its channels), or one channel by platform (<c>instagram</c>), <c>@handle</c> or name. Throws
+    /// <see cref="ArgumentException"/> when the word matches several channels (or none), listing them.
+    /// </summary>
+    /// <param name="channels">The answer of <c>channels.list</c>.</param>
+    /// <param name="sets">The answer of <c>channelSets.list</c>.</param>
+    public static IReadOnlyList<string> MatchChannels(string word, JsonArray channels, JsonArray sets)
+    {
+        var all = channels.ToList();
+        if (word == "all")
+        {
+            return all.Select(c => Text(c, "id")).ToList();
+        }
+        if (all.Any(c => Text(c, "id") == word))
+        {
+            return new[] { word };
+        }
+        var set = sets.FirstOrDefault(x => Same(x?["name"], word));
+        if (set is not null)
+        {
+            return set["channelIds"]!.AsArray().Select(i => i!.GetValue<string>()).ToList();
+        }
+        var found = word.StartsWith('@')
+            ? all.Where(c => Same(c?["handle"], word)).ToList()
+            : all.Where(c => Text(c, "provider") == word).ToList() is { Count: > 0 } byProvider
+                ? byProvider
+                : all.Where(c => Same(c?["name"], word) || Same(c?["handle"], word)).ToList();
+        if (found.Count == 1)
+        {
+            return new[] { Text(found[0], "id") };
+        }
+        throw new ArgumentException(found.Count == 0
+            ? $"No channel matches \"{word}\""
+            : $"\"{word}\" matches {found.Count} channels: {string.Join(", ", found.Select(c => $"{Text(c, "id")} ({Text(c, "provider")} {Text(c, "name")})"))}");
+    }
+
+    /// <summary>Channel ids for words as <see cref="MatchChannels"/> takes them, without duplicates.</summary>
+    public async Task<IReadOnlyList<string>> ResolveChannelsAsync(IEnumerable<string> words, CancellationToken cancellationToken = default)
+    {
+        var channels = (await CallAsync("channels.list", new { status = "active" }, null, cancellationToken).ConfigureAwait(false))!.AsArray();
+        JsonArray sets;
+        try
+        {
+            sets = (await CallAsync("channelSets.list", null, null, cancellationToken).ConfigureAwait(false))?.AsArray() ?? new JsonArray();
+        }
+        catch (IndravaException)
+        {
+            sets = new JsonArray();
+        }
+        return words.SelectMany(w => MatchChannels(w, channels, sets)).Distinct().ToList();
+    }
 
     private async Task<JsonNode?> WaitForAsync(string what, Func<Task<JsonNode?>> poll, TimeSpan? timeout, TimeSpan? interval, CancellationToken ct)
     {

@@ -1161,6 +1161,26 @@ public sealed class ChannelSetsApi
         _client.CallAsync("channelSets.save", input, null, cancellationToken);
 }
 
+/// <summary>Operations of <c>channelTemplates</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class ChannelTemplatesApi
+{
+    private readonly IndravaClient _client;
+
+    internal ChannelTemplatesApi(IndravaClient client) => _client = client;
+
+    /// <summary>Get a channel's post template (<c>GET /channels/{channelId}/template</c>)</summary>
+    public Task<JsonNode?> GetAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.get", input, null, cancellationToken);
+
+    /// <summary>Remove a channel's post template (<c>DELETE /channels/{channelId}/template</c>)</summary>
+    public Task<JsonNode?> RemoveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.remove", input, null, cancellationToken);
+
+    /// <summary>Set a channel's post template (<c>PUT /channels/{channelId}/template</c>)</summary>
+    public Task<JsonNode?> SaveAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("channelTemplates.save", input, null, cancellationToken);
+}
+
 /// <summary>Operations of <c>channels</c>. Each takes the flat input (path, query and body fields together).</summary>
 public sealed class ChannelsApi
 {
@@ -2215,6 +2235,22 @@ public sealed class LimitsApi
     /// <summary>What a channel's platform allows and how much is used (<c>GET /channels/{id}/limits</c>)</summary>
     public Task<JsonNode?> ChannelAsync(object? input = null, CancellationToken cancellationToken = default) =>
         _client.CallAsync("limits.channel", input, null, cancellationToken);
+}
+
+/// <summary>Operations of <c>linkDns</c>. Each takes the flat input (path, query and body fields together).</summary>
+public sealed class LinkDnsApi
+{
+    private readonly IndravaClient _client;
+
+    internal LinkDnsApi(IndravaClient client) => _client = client;
+
+    /// <summary>Add a domain's DNS records through a Cloudflare API token, then verify (<c>POST /links/domains/{host}/dns/cloudflare</c>)</summary>
+    public Task<JsonNode?> CloudflareAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("linkDns.cloudflare", input, null, cancellationToken);
+
+    /// <summary>A Domain Connect link that adds a domain's DNS records (<c>GET /links/domains/{host}/dns/domain-connect</c>)</summary>
+    public Task<JsonNode?> DomainConnectAsync(object? input = null, CancellationToken cancellationToken = default) =>
+        _client.CallAsync("linkDns.domainConnect", input, null, cancellationToken);
 }
 
 /// <summary>Operations of <c>links</c>. Each takes the flat input (path, query and body fields together).</summary>
@@ -3480,6 +3516,7 @@ public sealed partial class IndravaClient
     public CampaignsApi Campaigns { get; private set; } = null!;
     public ChannelMoveApi ChannelMove { get; private set; } = null!;
     public ChannelSetsApi ChannelSets { get; private set; } = null!;
+    public ChannelTemplatesApi ChannelTemplates { get; private set; } = null!;
     public ChannelsApi Channels { get; private set; } = null!;
     public ClientsApi Clients { get; private set; } = null!;
     public CommentsApi Comments { get; private set; } = null!;
@@ -3505,6 +3542,7 @@ public sealed partial class IndravaClient
     public InfoApi Info { get; private set; } = null!;
     public KnowledgeApi Knowledge { get; private set; } = null!;
     public LimitsApi Limits { get; private set; } = null!;
+    public LinkDnsApi LinkDns { get; private set; } = null!;
     public LinksApi Links { get; private set; } = null!;
     public ListeningApi Listening { get; private set; } = null!;
     public ListsApi Lists { get; private set; } = null!;
@@ -3570,6 +3608,7 @@ public sealed partial class IndravaClient
         Campaigns = new CampaignsApi(this);
         ChannelMove = new ChannelMoveApi(this);
         ChannelSets = new ChannelSetsApi(this);
+        ChannelTemplates = new ChannelTemplatesApi(this);
         Channels = new ChannelsApi(this);
         Clients = new ClientsApi(this);
         Comments = new CommentsApi(this);
@@ -3595,6 +3634,7 @@ public sealed partial class IndravaClient
         Info = new InfoApi(this);
         Knowledge = new KnowledgeApi(this);
         Limits = new LimitsApi(this);
+        LinkDns = new LinkDnsApi(this);
         Links = new LinksApi(this);
         Listening = new ListeningApi(this);
         Lists = new ListsApi(this);
