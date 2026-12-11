@@ -191,12 +191,14 @@ public class ClientTests
     [Fact]
     public void MatchChannelsByIdSetPlatformHandleOrName()
     {
-        var chs = JsonNode.Parse("""[{"id":"c1","name":"Crossly","provider":"instagram","handle":"crosslycommerce"},{"id":"c2","name":"Crossly","provider":"tiktok","handle":null}]""")!.AsArray();
+        var chs = JsonNode.Parse("""[{"id":"c1","name":"Crossly","provider":"instagram","handle":"crosslycommerce"},{"id":"c2","name":"Crossly","provider":"tiktok","handle":null},{"id":"c3","name":"Partners","provider":"discord-broadcast","broadcast":true}]""")!.AsArray();
         var sets = JsonNode.Parse("""[{"name":"Launch","channelIds":["c2"]}]""")!.AsArray();
         Assert.Equal(new[] { "c1" }, IndravaClient.MatchChannels("@crosslycommerce", chs, sets));
         Assert.Equal(new[] { "c2" }, IndravaClient.MatchChannels("tiktok", chs, sets));
         Assert.Equal(new[] { "c2" }, IndravaClient.MatchChannels("launch", chs, sets));
         Assert.Equal(new[] { "c1", "c2" }, IndravaClient.MatchChannels("all", chs, sets));
+        Assert.Equal(new[] { "c1", "c2", "c3" }, IndravaClient.MatchChannels("all+broadcast", chs, sets));
+        Assert.Equal(new[] { "c3" }, IndravaClient.MatchChannels("partners", chs, sets));
         Assert.Contains("matches 2", Assert.Throws<ArgumentException>(() => IndravaClient.MatchChannels("crossly", chs, sets)).Message);
         Assert.Contains("No channel", Assert.Throws<ArgumentException>(() => IndravaClient.MatchChannels("x", chs, sets)).Message);
     }

@@ -15,7 +15,7 @@ namespace Indrava;
 /// </summary>
 public sealed partial class IndravaClient
 {
-    public const string Version = "0.2.4";
+    public const string Version = "0.2.5";
 
     private static readonly Regex Placeholder = new(@"\{(\w+)\}", RegexOptions.Compiled);
 
@@ -310,7 +310,12 @@ public sealed partial class IndravaClient
     public static IReadOnlyList<string> MatchChannels(string word, JsonArray channels, JsonArray sets)
     {
         var all = channels.ToList();
+        // a broadcast channel fans out to partners: only "all+broadcast" or its own name sends there
         if (word == "all")
+        {
+            return all.Where(c => c?["broadcast"]?.GetValueKind() != System.Text.Json.JsonValueKind.True).Select(c => Text(c, "id")).ToList();
+        }
+        if (word == "all+broadcast")
         {
             return all.Select(c => Text(c, "id")).ToList();
         }
